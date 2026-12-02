@@ -56,4 +56,4 @@ See [quick reference](../maintenance/quick-reference.md).
 
 ## Base finish
 
-The administration setup is now complete. Continue to [Base finish](base-finish.md). The NAS paths, Syncthing dashboard and UpSnap URL above apply only after their optional modules are installed.
+The administration setup is now complete. Continue to [Base finish](08-base-finish.md). The NAS paths, Syncthing dashboard and UpSnap URL above apply only after their optional modules are installed.
