@@ -1,8 +1,8 @@
-# 08 — Base finish — a working private server
+# 08 — Base finish — your Tailscale-based home server
 
 [Home](../README.md) · [Previous: SSH and SFTP](07-remote-access.md) · [Next: choose your modules](09-module-catalog.md)
 
-Congratulations: once the checks below pass, the base installation is complete. You do not need Syncthing, Samba, UpSnap, an exit node or streaming software to finish it.
+Congratulations: once the checks below pass, your Tailscale-based Debian home server is ready for private remote administration. You do not need Syncthing, Samba, UpSnap, an exit node or streaming software to finish it.
 
 ## What the base contains
 
