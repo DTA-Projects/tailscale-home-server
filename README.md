@@ -4,7 +4,9 @@ A beginner-friendly, reproducible guide to building and maintaining a lightweigh
 
 The goal is to make a fresh installation or future hardware replacement possible without relying on undocumented configuration changes.
 
-> **Work in progress:** This repository describes a working reference implementation. Installation chapters are being audited and written. It is not yet a complete rebuild guide.
+> **Documentation baseline:** The core installation and maintenance guides are available. The reference server has passed core functional and disk tests; a full clean-install reproduction, independent backups and several isolation and power tests remain outstanding.
+
+**[Everyday commands and service access](maintenance/quick-reference.md)** · **[Hardware migration](maintenance/hardware-migration.md)** · **[Troubleshooting](maintenance/troubleshooting.md)**
 
 ## What the server provides
 
@@ -39,27 +41,42 @@ flowchart LR
 
 The reference implementation uses a repurposed single-core laptop with approximately 2.5 GiB usable RAM and a 250 GB hard drive. These are reference specifications, not minimum requirements. More capable hardware is suitable too.
 
-## Installation guide (planned order)
+## Installation guide
 
-Chapters will be linked as they are completed.
+Follow chapters 01–11 in order, skipping optional hardware-specific features where appropriate. Chapter 12 is a backup plan, not an implemented solution. Finish with chapter 13.
 
 | Chapter | Topic |
 | --- | --- |
-| 01 | Hardware selection and preparation |
-| 02 | Debian installation |
-| 03 | System configuration and updates |
-| 04 | Networking and DNS |
-| 05 | Tailscale and access policy |
-| 06 | Firewall and safe rollback |
-| 07 | Remote administration and SFTP |
-| 08 | Wake-on-LAN |
-| 09 | Power management and disk monitoring |
-| 10 | Syncthing |
-| 11 | Samba network storage and recovery |
-| 12 | Independent backups |
-| 13 | End-to-end verification |
+| 01 | [Hardware selection and preparation](docs/01-hardware.md) |
+| 02 | [Debian installation](docs/02-debian-installation.md) |
+| 03 | [System configuration and updates](docs/03-system-optimization.md) |
+| 04 | [Networking and DNS](docs/04-networking.md) |
+| 05 | [Tailscale and access policy](docs/05-tailscale.md) |
+| 06 | [Firewall and safe rollback](docs/06-firewall.md) |
+| 07 | [Remote administration and SFTP](docs/07-remote-access.md) |
+| 08 | [Wake-on-LAN](docs/08-wake-on-lan.md) |
+| 09 | [Power management and disk monitoring](docs/09-power-management.md) |
+| 10 | [Syncthing](docs/10-syncthing.md) |
+| 11 | [Samba network storage and recovery](docs/11-nas-storage.md) |
+| 12 | [Independent backups](docs/12-backups.md) (planned) |
+| 13 | [End-to-end verification](docs/13-verification.md) |
 
-Client setup guides will cover Windows and Android first. Additional platforms will be clearly marked as untested until verified.
+## Client setup
+
+- [Windows](clients/windows.md)
+- [Android](clients/android.md)
+
+Other platforms have not been independently tested.
+
+## Maintenance and recovery
+
+- [Quick reference](maintenance/quick-reference.md)
+- [Routine maintenance](maintenance/routine-maintenance.md)
+- [Troubleshooting](maintenance/troubleshooting.md)
+- [Hardware migration](maintenance/hardware-migration.md)
+- [Disaster recovery](maintenance/disaster-recovery.md)
+- [Configuration templates](configs/README.md)
+- [Project roadmap](maintenance/roadmap.md)
 
 ## Security and recovery
 
