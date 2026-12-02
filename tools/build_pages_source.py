@@ -77,11 +77,16 @@ def main():
         # Only root README links change; configs/README.md remains a separate page.
         text = re.sub(r"(\]\()(?:\.\./)+README\.md(?=[)#])",
                       lambda m: m.group(0).replace("README.md", "index.md"), text)
+        if name == "README.md":
+            text = re.sub(r"^\*\*\[Read the documentation website[^\n]+\n\n", "", text, count=1, flags=re.MULTILINE)
         target.write_text(convert_callouts(text), encoding="utf-8")
     for name in ASSETS:
         target = DEST / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
+    style = DEST / "stylesheets/extra.css"
+    style.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "website/stylesheets/extra.css", style)
     print(f"Staged {len(PAGES)} pages and {len(ASSETS)} public examples.")
 
 if __name__ == "__main__":
