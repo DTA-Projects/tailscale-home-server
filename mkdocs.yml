@@ -30,6 +30,8 @@ theme:
     - search.highlight
     - search.suggest
     - content.code.copy
+extra_css:
+  - stylesheets/extra.css
 plugins:
   - search
 markdown_extensions:
