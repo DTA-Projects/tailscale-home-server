@@ -4,7 +4,7 @@
 
 ## Safety first
 
-This configuration is for a dedicated Debian server whose private services are reached through Tailscale. It drops new physical LAN connections, including conventional SSH. It allows forwarding from Tailscale to the wired network for an exit node; it is **not** a verified external-user isolation firewall. Do not share the exit node externally until isolation is independently established.
+This configuration is for a dedicated Debian server whose private services are reached through Tailscale. It drops new physical LAN connections, including conventional SSH. The base denies new forwarded connections; the optional exit-node module adds the reference forwarding rule; it is **not** a verified external-user isolation firewall. Do not share the exit node externally until isolation is independently established.
 
 Use a physical console with working sudo access. Verify Tailscale SSH first. Never flush the entire ruleset: Tailscale manages its own firewall rules. Do not use this template on a machine with other firewall managers or unrelated routing requirements without adapting it.
 
@@ -42,7 +42,8 @@ table inet home_firewall {
         type filter hook forward priority 10; policy drop;
         ct state invalid drop
         ct state established,related accept
-        iifname "tailscale0" oifname "WIRED_INTERFACE" accept
+        # Optional exit-node forwarding: see exit-node module.
+    # iifname "tailscale0" oifname "WIRED_INTERFACE" accept
     }
     chain output {
         type filter hook output priority 10; policy accept;
@@ -90,4 +91,4 @@ For changes to an existing custom firewall, save the previous custom configurati
 
 ## Verification status
 
-The reference persistent and active custom rules matched, syntax validation passed, and nftables was active after reboot. SMB access via Tailscale succeeded and direct physical LAN IPv4 SMB access failed. External-user isolation and broader LAN/IPv6 isolation remain unverified.
+The base example omits the optional exit-node forwarding rule. The full reference configuration included that rule; its persistent and active custom rules matched, syntax validation passed, and nftables was active after reboot. SMB access via Tailscale succeeded and direct physical LAN IPv4 SMB access failed. External-user isolation and broader LAN/IPv6 isolation remain unverified.
