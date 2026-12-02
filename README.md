@@ -10,7 +10,7 @@ The goal is to make a fresh installation or future hardware replacement possible
 
 ## Start here
 
-Read the guide in order if this is your first installation. Each chapter builds on the previous one; do not skip security prerequisites or checkpoints. Optional modules can be added after the core setup. Commands identify the device on which they should run. Replace uppercase placeholders before use. GitHub callouts highlight important settings and destructive operations.
+Follow the base installation in order until Base Finish. Then stop or select only the optional modules you want. No application service is required to finish the base. Commands identify the device on which they should run. Replace uppercase placeholders before use. GitHub callouts highlight important settings and destructive operations.
 
 You will need a spare server, a Windows preparation computer (for the Rufus walkthrough), a USB drive, wired networking, local console access and a separate copy of any existing important data. Start with [hardware preparation](docs/01-hardware.md), then follow the [Debian and Rufus walkthrough](docs/02-debian-installation.md).
 
@@ -50,29 +50,36 @@ flowchart LR
 
 The reference implementation uses a repurposed single-core laptop with approximately 2.5 GiB usable RAM and a 250 GB hard drive. These are reference specifications, not minimum requirements. More capable hardware is suitable too.
 
-## Installation guide
+## Base installation
 
-Follow chapters 01–11 in order, skipping optional hardware-specific features where appropriate. Chapter 12 is a backup plan, not an implemented solution. Finish with chapter 13.
+Complete these steps in order to build a minimal, privately administered Debian server.
 
-| Chapter | Topic |
+| Step | Topic |
 | --- | --- |
-| 01 | [Hardware selection and preparation](docs/01-hardware.md) |
-| 02 | [Debian installation](docs/02-debian-installation.md) |
+| 01 | [Hardware preparation](docs/01-hardware.md) |
+| 02 | [Rufus and Debian installation](docs/02-debian-installation.md) |
 | 03 | [System configuration and updates](docs/03-system-optimization.md) |
 | 04 | [Networking and DNS](docs/04-networking.md) |
-| 05 | [Tailscale and access policy](docs/05-tailscale.md) |
-| 06 | [Firewall and safe rollback](docs/06-firewall.md) |
-| 07 | [Remote administration and SFTP](docs/07-remote-access.md) |
-| 08 | [Wake-on-LAN](docs/08-wake-on-lan.md) |
-| 09 | [Power management and disk monitoring](docs/09-power-management.md) |
-| 10 | [Syncthing](docs/10-syncthing.md) |
-| 11 | [Samba network storage and recovery](docs/11-nas-storage.md) |
-| 12 | [Independent backups](docs/12-backups.md) (planned) |
-| 13 | [End-to-end verification](docs/13-verification.md) |
+| 05 | [Tailscale private networking](docs/05-tailscale.md) |
+| 06 | [Firewall](docs/06-firewall.md) |
+| 07 | [Remote administration](docs/07-remote-access.md) |
+| Finish | [Base finish](docs/base-finish.md) |
 
 ## Optional modules
 
-- [Sunshine and Moonlight — remote desktop and game streaming](docs/14-remote-streaming.md): Windows host setup, client pairing, streaming settings and UpSnap integration. This module does not require installing Sunshine on Debian.
+After Base Finish, install only the services you need. The [module catalog](docs/modules.md) explains dependencies and suggested combinations.
+
+| Module | Purpose |
+| --- | --- |
+| [Syncthing](docs/10-syncthing.md) | File synchronization |
+| [Samba NAS](docs/11-nas-storage.md) | On-demand network storage |
+| [UpSnap](docs/08-wake-on-lan.md) | Remote Wake-on-LAN |
+| [Sunshine and Moonlight](docs/14-remote-streaming.md) | Remote streaming |
+| [Tailscale exit node](docs/exit-node.md) | Internet routing |
+| [Power management and disk health](docs/09-power-management.md) | Hardware-specific settings and monitoring |
+| [Independent backups](docs/12-backups.md) | Planned independent backup setup |
+
+Use the [module verification guide](docs/13-verification.md) to test only the services you installed.
 
 ## Client setup
 
