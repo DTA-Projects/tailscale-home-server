@@ -1,6 +1,6 @@
 # Optional module — Sunshine and Moonlight
 
-[Home](../README.md) · [Prerequisite: Wake-on-LAN](08-wake-on-lan.md) · [Windows clients](../clients/windows.md) · [Android clients](../clients/android.md)
+[Home](../README.md) · [Optional: Wake-on-LAN](08-wake-on-lan.md) · [Windows clients](../clients/windows.md) · [Android clients](../clients/android.md)
 
 ## Overview
 
