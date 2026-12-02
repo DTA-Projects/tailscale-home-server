@@ -1,8 +1,8 @@
 site_name: Tailscale-Based Home Server
 site_description: A modular, beginner-friendly Debian home server guide built around private Tailscale networking, with no router port forwarding required.
-site_url: https://dta-projects.github.io/home-server-documentation/
-repo_url: https://github.com/DTA-Projects/home-server-documentation
-repo_name: DTA-Projects/home-server-documentation
+site_url: https://dta-projects.github.io/tailscale-home-server/
+repo_url: https://github.com/DTA-Projects/tailscale-home-server
+repo_name: DTA-Projects/tailscale-home-server
 docs_dir: .pages-source
 site_dir: site
 use_directory_urls: true
