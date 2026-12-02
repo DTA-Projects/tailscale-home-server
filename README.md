@@ -1,6 +1,6 @@
 # Tailscale-Based Home Server
 
-**[Read the documentation website →](https://dta-projects.github.io/home-server-documentation/)**
+**[Read the documentation website →](https://dta-projects.github.io/tailscale-home-server/)**
 
 **Build a private, modular home server with Debian and Tailscale — without exposing application services to the public internet or configuring router port forwarding.**
 
