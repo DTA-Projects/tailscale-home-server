@@ -66,7 +66,7 @@ sudo ss -ltnp | grep ':8090'
 
 From an authorized Tailscale client, open http://SERVER_TAILSCALE_IP:8090/ after substitution. Complete the application's initial administrator setup privately. Add the target computer using its actual local network details and MAC address. Keep the target on the same reachable LAN; broadcasts and wake behavior may differ across routers and VLANs.
 
-Shut down or sleep the target only after saving work. Send a wake request and verify the target powers on. The reference passed a wake test from an Android phone. Remote desktop access was separately tested using Sunshine on Windows and Moonlight on a client; installing those applications is outside this chapter.
+Shut down or sleep the target only after saving work. Send a wake request and verify the target powers on. The reference passed a wake test from an Android phone. Remote desktop access was separately tested using Sunshine on Windows and Moonlight on a client. Continue to the optional [Sunshine and Moonlight module](14-remote-streaming.md) to install, pair and test streaming.
 
 ## Troubleshooting and rollback
 
