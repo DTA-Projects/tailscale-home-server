@@ -1,0 +1,48 @@
+/* Wider desktop reading area, without changing Material's mobile navigation. */
+.md-grid {
+  max-width: 100rem;
+  width: 100%;
+}
+@media screen and (min-width: 76.25em) {
+  .md-main__inner {
+    padding-inline: clamp(.65rem, 1.3vw, 1.5rem);
+  }
+  .md-sidebar--primary { width: 12.7rem; }
+  .md-sidebar--secondary { width: 11.5rem; }
+  .md-content__inner { margin-inline: 1rem; }
+}
+.md-typeset {
+  line-height: 1.7;
+}
+.md-typeset h2 {
+  margin-top: 2rem;
+  margin-bottom: .9rem;
+}
+.md-typeset h3 { margin-top: 1.5rem; }
+.md-typeset pre { margin-block: 1rem; }
+.md-typeset .mermaid {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.25rem 0 1.75rem;
+  overflow-x: auto;
+}
+.md-typeset .mermaid svg {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+  max-width: 100%;
+}
+.md-typeset .mermaid svg .nodeLabel,
+.md-typeset .mermaid svg .edgeLabel {
+  font-size: 15px;
+}
+.md-typeset table:not([class]) {
+  font-size: .72rem;
+}
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th {
+  padding: .65em .9em;
+}
+@media screen and (max-width: 44.984em) {
+  .md-typeset .mermaid svg { min-width: 26rem; max-width: none; }
+}
