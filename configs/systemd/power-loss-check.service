@@ -1,0 +1,6 @@
+[Unit]
+Description=Check AC power and gracefully shut down after sustained power loss
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/power-loss-check
