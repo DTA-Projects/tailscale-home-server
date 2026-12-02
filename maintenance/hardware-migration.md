@@ -13,7 +13,7 @@ This is a proposed migration runbook, not a tested end-to-end migration. Preserv
 
 ## Build the replacement
 
-Follow installation chapters 01–11 on the new hardware. Adapt architecture, interface names, disk names, firmware and power handling. Register the new server in Tailscale; expect its address to differ. Do not assume copying an old Tailscale identity is supported or necessary. Adjust private access policy as needed.
+Follow the base installation through [Base Finish](../docs/08-base-finish.md), then reinstall only your selected [optional modules](../docs/09-module-catalog.md) on the new hardware. Adapt architecture, interface names, disk names, firmware and power handling. Register the new server in Tailscale; expect its address to differ. Do not assume copying an old Tailscale identity is supported or necessary. Adjust private access policy as needed.
 
 Create the same storage paths and verify ownership. Restore data including hidden recovery directories, with an integrity check. Use a private transfer or backup restore, not a public repository.
 
@@ -27,4 +27,4 @@ Create the same storage paths and verify ownership. Restore data including hidde
 
 ## Cutover
 
-Update Windows mappings, Android SMB connection, Syncthing remote addresses, SSH bookmarks and dashboard links. Run the full [verification checklist](../docs/13-verification.md). Compare file counts and hashes for important data. Verify recovery and backups before decommissioning the old server. If verification fails, stop the replacement's writes and return clients to the preserved old server; reconcile any changes made since cutover before resuming.
+Update Windows mappings, Android SMB connection, Syncthing remote addresses, SSH bookmarks and dashboard links. Run the full [verification checklist](../docs/module-08-verification.md). Compare file counts and hashes for important data. Verify recovery and backups before decommissioning the old server. If verification fails, stop the replacement's writes and return clients to the preserved old server; reconcile any changes made since cutover before resuming.
