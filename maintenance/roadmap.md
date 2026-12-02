@@ -1,6 +1,6 @@
 # Roadmap and verification status
 
-Status of the reference implementation as of December 1, 2026. This records observed results, not a guarantee that a fresh installation has been independently reproduced.
+Status of the reference implementation as of December 2, 2026. This records observed results, not a guarantee that a fresh installation has been independently reproduced.
 
 | Component | Status | Notes |
 | --- | --- | --- |
@@ -14,18 +14,17 @@ Status of the reference implementation as of December 1, 2026. This records obse
 | Recycle recovery share | Verified | Recovery by copying and read-only deletion protection tested |
 | NAS throughput | Verified | Observed approximately 6–7 MB/s on reference hardware |
 | Service startup after reboot | Verified | Core services active; complete client reconnection checklist pending |
-| Extended disk self-test | In progress | Final result not yet recorded |
+| Extended disk self-test | Verified | Completed without error; overall SMART passed and key sector/CRC counts zero |
 | External Tailscale user isolation | Planned | Do not share access until independently tested |
 | Independent versioned backups | Planned | Separate backup destination required |
-| Hardware migration guide | Planned | Include data, identity and configuration recovery |
+| Hardware migration guide | Written | Proposed runbook; actual migration not tested |
 | Additional client platforms | Planned | Do not label untested platforms verified |
 | Full clean-install reproduction | Planned | Audit and test installation chapters |
 
-## Next documentation milestones
+## Next milestones
 
-- Audit actual system and service configurations locally.
-- Write hardware preparation and Debian installation chapters.
-- Document networking, firewall and remote access in safe dependency order.
-- Document Syncthing, Samba and client onboarding.
-- Add maintenance, recovery and hardware replacement procedures.
-- Review all examples for sensitive information before publication.
+- Implement independent backups when a separate destination is available, then test restoration.
+- Independently verify external-user isolation before enabling sharing.
+- Test physical power loss, cancellation and restoration under safe conditions.
+- Reproduce the installation on fresh hardware and test the migration runbook.
+- Extend platform-specific guides as new clients are tested.
