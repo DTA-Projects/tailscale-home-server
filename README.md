@@ -1,8 +1,10 @@
-# Home Server Documentation
+# Tailscale-Based Home Server
 
 **[Read the documentation website →](https://dta-projects.github.io/home-server-documentation/)**
 
-A beginner-friendly, reproducible guide to building and maintaining a lightweight Debian home server using spare hardware.
+**Build a private, modular home server with Debian and Tailscale — without exposing application services to the public internet or configuring router port forwarding.**
+
+A beginner-friendly, step-by-step guide to turning spare hardware into a remotely accessible home server. Start with a minimal Tailscale-connected base, then add only the services you need: file synchronization, NAS storage, remote wake-up, game streaming or an exit node.
 
 The goal is to make a fresh installation or future hardware replacement possible without relying on undocumented configuration changes.
 
@@ -10,13 +12,24 @@ The goal is to make a fresh installation or future hardware replacement possible
 
 **[Everyday commands and service access](maintenance/quick-reference.md)** · **[Hardware migration](maintenance/hardware-migration.md)** · **[Troubleshooting](maintenance/troubleshooting.md)**
 
+## Why a Tailscale-based home server?
+
+Tailscale is the networking foundation of this guide, not an optional add-on. It connects the server and authorized personal devices through a private, encrypted WireGuard-based network (tailnet), even when they are on different internet connections. No public IP address or inbound router port forwarding is required for the documented setup.
+
+- **Private access:** reach server services through the tailnet, at home or away.
+- **Layered security:** combine Tailscale access policies with a Debian host firewall and individual service authentication.
+- **Modular by design:** complete the base once, then choose independent service modules.
+- **Reuse existing hardware:** start with a spare PC, laptop or mini PC rather than buying dedicated server hardware.
+
+The guide assumes an owner-managed tailnet and requires a Tailscale account and compatible clients. It is not a public web-hosting guide or a fully self-hosted replacement for Tailscale's coordination service. External sharing is deliberately excluded from the recommended policy until isolation is verified. This is an independent community project, not affiliated with or endorsed by Tailscale.
+
 ## Start here
 
 Follow the base installation in order until Base Finish. Then stop or select only the optional modules you want. No application service is required to finish the base. Commands identify the device on which they should run. Replace uppercase placeholders before use. GitHub callouts highlight important settings and destructive operations.
 
 You will need a spare server, a Windows preparation computer (for the Rufus walkthrough), a USB drive, wired networking, local console access and a separate copy of any existing important data. Start with [hardware preparation](docs/01-hardware.md), then follow the [Debian and Rufus walkthrough](docs/02-debian-installation.md).
 
-## What the server provides
+## What you can build
 
 - Private remote connectivity and administration with Tailscale and Tailscale SSH.
 - Remote internet routing using a Tailscale exit node.
@@ -29,7 +42,7 @@ You will need a spare server, a Windows preparation computer (for the Rufus walk
 
 ## Architecture
 
-The base is a private Debian server. The modules below extend it independently; Sunshine runs on a separate Windows host, not on Debian.
+The base is a Debian server connected to your private Tailscale network. The modules below extend it independently; Sunshine runs on a separate Windows host, not on Debian.
 
 ```mermaid
 flowchart TB
