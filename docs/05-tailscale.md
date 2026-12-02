@@ -19,22 +19,13 @@ tailscale status
 
 Follow the authentication URL privately. Install Tailscale on your client devices and sign in to the same tailnet. Record the server address privately. Do not publish authentication URLs or raw status output.
 
-## Optional exit node
-
-Create /etc/sysctl.d/99-tailscale.conf with sudo nano:
-
-```text
-net.ipv4.ip_forward = 1
-net.ipv6.conf.all.forwarding = 1
-```
+## Automatic updates
 
 ```bash
-sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
-sudo tailscale set --advertise-exit-node
 sudo tailscale set --auto-update
 ```
 
-Approve the exit node in the Tailscale admin console. Select it on a client only when internet routing is desired. Do not advertise subnet routes unless intentionally needed. Forwarding and owner exit-node routing were verified on the reference implementation. Auto-update was enabled and verified in preferences.
+Exit-node advertisement and IP forwarding are not required for the base. Leave them disabled on a fresh base installation; see the [optional exit-node module](exit-node.md) if needed later.
 
 ## Access policy
 
@@ -66,6 +57,6 @@ From an authorized client open a new terminal and run ssh SERVER_USERNAME@SERVER
 
 ## Verification and rollback
 
-Check tailscale status, tailscale ip, service activity and live forwarding values using sudo sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding. Test direct owner access and exit-node browsing. The reference server uses its own Quad9 resolver (see networking chapter); clients can retain MagicDNS. Restore the previous policy through the console if a change breaks access. Use the local console to recover service or SSH settings; do not disconnect your only working management session.
+Check tailscale status, tailscale ip and service activity. Test direct owner access. Exit-node checks apply only if that module is installed. The reference server uses its own Quad9 resolver (see networking chapter); clients can retain MagicDNS. Restore the previous policy through the console if a change breaks access. Use the local console to recover service or SSH settings; do not disconnect your only working management session.
 
 Official reference: https://tailscale.com/kb/
