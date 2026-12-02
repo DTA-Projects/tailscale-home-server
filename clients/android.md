@@ -30,3 +30,7 @@ Add a Material Files shortcut to the local Drive directory. Unlike Storage, this
 ## Wake-on-LAN
 
 With Tailscale connected, open http://SERVER_TAILSCALE_IP:8090/ in your browser and optionally add a home-screen shortcut. This was tested on the reference Android phone.
+
+## Remote desktop and game streaming (optional)
+
+Install Moonlight on the phone, connect Tailscale, and pair with the Windows Sunshine host using its Tailscale address. See the [streaming walkthrough](../docs/14-remote-streaming.md) for pairing, settings and off-LAN tests.
