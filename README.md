@@ -1,5 +1,7 @@
 # Home Server Documentation
 
+**[Read the documentation website →](https://dta-projects.github.io/home-server-documentation/)**
+
 A beginner-friendly, reproducible guide to building and maintaining a lightweight Debian home server using spare hardware.
 
 The goal is to make a fresh installation or future hardware replacement possible without relying on undocumented configuration changes.
@@ -63,23 +65,23 @@ Complete these steps in order to build a minimal, privately administered Debian 
 | 05 | [Tailscale private networking](docs/05-tailscale.md) |
 | 06 | [Firewall](docs/06-firewall.md) |
 | 07 | [Remote administration](docs/07-remote-access.md) |
-| Finish | [Base finish](docs/base-finish.md) |
+| Finish | [Base finish](docs/08-base-finish.md) |
 
 ## Optional modules
 
-After Base Finish, install only the services you need. The [module catalog](docs/modules.md) explains dependencies and suggested combinations.
+After Base Finish, install only the services you need. The [module catalog](docs/09-module-catalog.md) explains dependencies and suggested combinations.
 
 | Module | Purpose |
 | --- | --- |
-| [Syncthing](docs/10-syncthing.md) | File synchronization |
-| [Samba NAS](docs/11-nas-storage.md) | On-demand network storage |
-| [UpSnap](docs/08-wake-on-lan.md) | Remote Wake-on-LAN |
-| [Sunshine and Moonlight](docs/14-remote-streaming.md) | Remote streaming |
-| [Tailscale exit node](docs/exit-node.md) | Internet routing |
-| [Power management and disk health](docs/09-power-management.md) | Hardware-specific settings and monitoring |
-| [Independent backups](docs/12-backups.md) | Planned independent backup setup |
+| [Syncthing](docs/module-01-syncthing.md) | File synchronization |
+| [Samba NAS](docs/module-02-nas-storage.md) | On-demand network storage |
+| [UpSnap](docs/module-03-wake-on-lan.md) | Remote Wake-on-LAN |
+| [Sunshine and Moonlight](docs/module-04-remote-streaming.md) | Remote streaming |
+| [Tailscale exit node](docs/module-05-exit-node.md) | Internet routing |
+| [Power management and disk health](docs/module-06-power-management.md) | Hardware-specific settings and monitoring |
+| [Independent backups](docs/module-07-backups.md) | Planned independent backup setup |
 
-Use the [module verification guide](docs/13-verification.md) to test only the services you installed.
+Use the [module verification guide](docs/module-08-verification.md) to test only the services you installed.
 
 ## Client setup
 
