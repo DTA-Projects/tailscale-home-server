@@ -18,7 +18,7 @@ table inet home_firewall {
         type filter hook forward priority 10; policy drop;
         ct state invalid drop
         ct state established,related accept
-        # Optional exit-node forwarding: see docs/exit-node.md.
+        # Optional exit-node forwarding: see docs/module-05-exit-node.md.
         # iifname "tailscale0" oifname "WIRED_INTERFACE" accept
     }
     chain output {
