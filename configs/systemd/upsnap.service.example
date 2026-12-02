@@ -1,0 +1,23 @@
+[Unit]
+Description=UpSnap Wake-on-LAN Server
+After=network-online.target tailscaled.service
+Wants=network-online.target
+Requires=tailscaled.service
+
+[Service]
+Type=simple
+User=upsnap
+Group=upsnap
+WorkingDirectory=/var/lib/upsnap
+Environment=UPSNAP_PING_PRIVILEGED=FALSE
+ExecStart=/opt/upsnap/upsnap serve --http=SERVER_TAILSCALE_IP:8090 --dir=/var/lib/upsnap
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/upsnap
+
+[Install]
+WantedBy=multi-user.target
