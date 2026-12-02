@@ -1,0 +1,45 @@
+[global]
+    workgroup = WORKGROUP
+    server role = standalone server
+    server string = Home Server
+    bind interfaces only = no
+    hosts allow = 127.0.0.1 ::1 100.64.0.0/10 fd7a:115c:a1e0::/48
+    hosts deny = ALL
+    smb ports = 445
+    disable netbios = yes
+    server min protocol = SMB2_02
+    map to guest = Never
+    unix password sync = no
+    usershare max shares = 0
+    load printers = no
+    printing = bsd
+    printcap name = /dev/null
+    disable spoolss = yes
+    log file = /var/log/samba/log.%m
+    max log size = 1000
+
+[Storage]
+    comment = Home Server Storage
+    path = /srv/storage
+    browseable = yes
+    read only = no
+    guest ok = no
+    valid users = SERVER_USERNAME
+    create mask = 0640
+    directory mask = 0750
+    vfs objects = recycle
+    recycle:repository = .recycle
+    recycle:keeptree = yes
+    recycle:versions = yes
+    recycle:directory_mode = 0700
+    recycle:subdir_mode = 0700
+    veto files = /.recycle/
+    delete veto files = no
+
+[Recycle Bin]
+    comment = Deleted File Recovery
+    path = /srv/storage/.recycle
+    browseable = yes
+    read only = yes
+    guest ok = no
+    valid users = SERVER_USERNAME
