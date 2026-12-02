@@ -39,7 +39,7 @@ Leave the terminal open and browse to http://127.0.0.1:18384/ . Press Ctrl+C in 
 
 ## Remote desktop and gaming (optional)
 
-Connect Tailscale, wake the Windows host using UpSnap if necessary, then open Moonlight and select the paired desktop. Add new hosts using DESKTOP_TAILSCALE_IP, not SERVER_TAILSCALE_IP. The Sunshine management page is `https://localhost:47990/` on the Windows host itself. See [streaming setup and troubleshooting](../docs/14-remote-streaming.md).
+Connect Tailscale, wake the Windows host using UpSnap if necessary, then open Moonlight and select the paired desktop. Add new hosts using DESKTOP_TAILSCALE_IP, not SERVER_TAILSCALE_IP. The Sunshine management page is `https://localhost:47990/` on the Windows host itself. See [streaming setup and troubleshooting](../docs/module-04-remote-streaming.md).
 
 ## Restore a deleted NAS file
 
