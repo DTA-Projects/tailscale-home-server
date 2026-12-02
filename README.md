@@ -8,11 +8,18 @@ The goal is to make a fresh installation or future hardware replacement possible
 
 **[Everyday commands and service access](maintenance/quick-reference.md)** · **[Hardware migration](maintenance/hardware-migration.md)** · **[Troubleshooting](maintenance/troubleshooting.md)**
 
+## Start here
+
+Read the guide in order if this is your first installation. Each chapter builds on the previous one; do not skip security prerequisites or checkpoints. Optional modules can be added after the core setup. Commands identify the device on which they should run. Replace uppercase placeholders before use. GitHub callouts highlight important settings and destructive operations.
+
+You will need a spare server, a Windows preparation computer (for the Rufus walkthrough), a USB drive, wired networking, local console access and a separate copy of any existing important data. Start with [hardware preparation](docs/01-hardware.md), then follow the [Debian and Rufus walkthrough](docs/02-debian-installation.md).
+
 ## What the server provides
 
 - Private remote connectivity and administration with Tailscale and Tailscale SSH.
 - Remote internet routing using a Tailscale exit node.
 - Wake-on-LAN using UpSnap.
+- Optional remote desktop and game streaming with Sunshine and Moonlight over Tailscale.
 - Centralized file synchronization with Syncthing.
 - On-demand network storage using Samba, with a protected read-only recovery share.
 - Alternative file transfers using SFTP.
@@ -29,6 +36,8 @@ flowchart LR
     H --> D[Syncthing: synchronized files]
     H --> S[Samba: on-demand storage]
     H --> A[SSH and UpSnap]
+    A -->|Wake-on-LAN| G[Windows gaming desktop / Sunshine]
+    T <-->|Moonlight streaming| G
     S --> R[Read-only deleted-file recovery]
 ```
 
@@ -61,6 +70,10 @@ Follow chapters 01–11 in order, skipping optional hardware-specific features w
 | 12 | [Independent backups](docs/12-backups.md) (planned) |
 | 13 | [End-to-end verification](docs/13-verification.md) |
 
+## Optional modules
+
+- [Sunshine and Moonlight — remote desktop and game streaming](docs/14-remote-streaming.md): Windows host setup, client pairing, streaming settings and UpSnap integration. This module does not require installing Sunshine on Debian.
+
 ## Client setup
 
 - [Windows](clients/windows.md)
@@ -87,5 +100,7 @@ Syncthing versions and Samba recycled files reside on the same physical disk as 
 ## Project status
 
 See the [roadmap](maintenance/roadmap.md) for verified, configured and planned work, and the [documentation standards](CONTRIBUTING.md) for privacy and reproducibility requirements.
+
+The guide's step-by-step organization is inspired by [Viva New Vegas](https://vivanewvegas.moddinglinked.com/intro.html): explicit prerequisites, sequential instructions, optional modules and verification checkpoints. This project is independent and does not reproduce that guide's content or branding.
 
 Public examples use placeholders instead of real addresses, credentials and device identities. Never commit secrets or raw private server configuration.
