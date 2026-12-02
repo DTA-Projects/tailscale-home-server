@@ -23,7 +23,7 @@ Test access with Wi-Fi disabled and cellular data plus Tailscale enabled. Create
 
 ## Syncthing
 
-The reference uses Syncthing-Fork. Obtain a maintained trusted Android build and grant only the storage permissions needed for the selected local folder. Follow [the Syncthing chapter](../docs/10-syncthing.md) to pair with the hub and accept the Drive folder. Choose a local directory accessible to the app and Material Files. Set the server remote address explicitly; do not pair other clients directly. Check the app's background execution and battery optimization settings if synchronization stops while the screen is off. Test under your preferred battery policy rather than assuming continuous background operation.
+The reference uses Syncthing-Fork. Obtain a maintained trusted Android build and grant only the storage permissions needed for the selected local folder. Follow [the Syncthing chapter](../docs/module-01-syncthing.md) to pair with the hub and accept the Drive folder. Choose a local directory accessible to the app and Material Files. Set the server remote address explicitly; do not pair other clients directly. Check the app's background execution and battery optimization settings if synchronization stops while the screen is off. Test under your preferred battery policy rather than assuming continuous background operation.
 
 Add a Material Files shortcut to the local Drive directory. Unlike Storage, this folder contains local synchronized copies and can be accessed offline. Verify creation, edits and deletion across devices.
 
@@ -33,4 +33,4 @@ With Tailscale connected, open http://SERVER_TAILSCALE_IP:8090/ in your browser 
 
 ## Remote desktop and game streaming (optional)
 
-Install Moonlight on the phone, connect Tailscale, and pair with the Windows Sunshine host using its Tailscale address. See the [streaming walkthrough](../docs/14-remote-streaming.md) for pairing, settings and off-LAN tests.
+Install Moonlight on the phone, connect Tailscale, and pair with the Windows Sunshine host using its Tailscale address. See the [streaming walkthrough](../docs/module-04-remote-streaming.md) for pairing, settings and off-LAN tests.
