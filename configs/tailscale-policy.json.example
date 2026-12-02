@@ -1,0 +1,9 @@
+{
+  "grants": [
+    {"src":["autogroup:owner"],"dst":["*"],"ip":["*"]},
+    {"src":["autogroup:owner"],"dst":["autogroup:internet"],"ip":["*"]}
+  ],
+  "ssh": [
+    {"action":"check","src":["autogroup:owner"],"dst":["autogroup:self"],"users":["SERVER_USERNAME"]}
+  ]
+}
