@@ -1,0 +1,92 @@
+# Quick reference — service access and everyday commands
+
+[Home](../README.md)
+
+This page is for day-to-day use after installation. Replace uppercase placeholders with your own values; never publish your real addresses or credentials. Run commands only on the device specified.
+
+## Find your server address
+
+On the Debian server:
+
+```bash
+tailscale ip -4
+```
+
+Use the returned address wherever SERVER_TAILSCALE_IP appears below. Connect the client to your authorized tailnet first; the exit node is not required for ordinary server access.
+
+## Service addresses
+
+| Service | Address or connection |
+| --- | --- |
+| UpSnap | `http://SERVER_TAILSCALE_IP:8090/` |
+| Syncthing server GUI | `http://127.0.0.1:8384/` after SSH forwarding |
+| Samba Storage | `\\\\SERVER_TAILSCALE_IP\\Storage` |
+| Samba Recycle Bin (read-only) | `\\\\SERVER_TAILSCALE_IP\\Recycle Bin` |
+| SSH | `ssh SERVER_USERNAME@SERVER_TAILSCALE_IP` |
+| SFTP | `sftp SERVER_USERNAME@SERVER_TAILSCALE_IP` |
+
+These are address templates, not live public links. On Windows, the reference drive letters are S: for Storage and R: for Recycle Bin if available. On Android, use SMB in Material Files with the server address, port 445 and your Samba credentials. Add shortcuts to the two shares.
+
+### Syncthing server dashboard
+
+The server GUI is deliberately bound to localhost. From a client terminal with an SSH client, use:
+
+```bash
+ssh -N -L 127.0.0.1:18384:127.0.0.1:8384 SERVER_USERNAME@SERVER_TAILSCALE_IP
+```
+
+Leave the terminal open and browse to http://127.0.0.1:18384/ . Press Ctrl+C in the terminal to close the tunnel. The alternate local port avoids conflicts with a client's own Syncthing dashboard. SSH forwarding depends on server policy and must be tested; do not expose the GUI publicly as a workaround. The server GUI binding is verified, but this specific alternate-port command still needs a functional test.
+
+## Restore a deleted NAS file
+
+Open the read-only Recycle Bin share. Copy the desired file back into Storage, preferably under a new name if a file already exists. Do not move it: the recovery share denies deletion. This recovery workflow was tested.
+
+## Empty the NAS recycle bin
+
+Run on Debian as the storage owner. This is permanent; do not run it unless you have reviewed the contents and retained any needed files. Pause client deletions during cleanup.
+
+```bash
+ls -lah /srv/storage/.recycle
+du -sh /srv/storage/.recycle
+find /srv/storage/.recycle -mindepth 1 -print
+```
+
+Only after reviewing the output:
+
+```bash
+find /srv/storage/.recycle -mindepth 1 -delete
+ls -lah /srv/storage/.recycle
+```
+
+The command preserves the recycle directory itself and does not touch active Storage files or Syncthing versions. No Samba restart is required. Direct SSH/SFTP deletion bypasses SMB recycling.
+
+## Check Syncthing version history
+
+On Debian:
+
+```bash
+ls -lah /srv/drive/.stversions
+du -sh /srv/drive/.stversions
+```
+
+Use the server dashboard's folder version restoration interface to recover previous versions. The reference retention is staggered, up to 365 days, for changes received from other devices. Do not manually empty the version directory unless you understand the consequences.
+
+## Routine health checks
+
+On Debian:
+
+```bash
+uptime
+free -h
+df -h /srv
+systemctl --failed
+systemctl is-active tailscaled nftables upsnap syncthing@debian smbd smartmontools power-loss-check.timer
+```
+
+Replace debian in the Syncthing unit name if you installed it for another user. Check recent service errors with `sudo journalctl -b -p err --no-pager`. Use `top` for live CPU and memory usage; press q to exit.
+
+For disk health, first identify your disk using `lsblk`, then run `sudo smartctl -a /dev/DEVICE` with the correct whole-disk device. Do not assume the reference disk name is universal.
+
+## Important limitations
+
+Recovery folders are on the same disk as active files and do not replace independent backups. External-user isolation remains unverified. Never flush the firewall or disable remote access services casually. Use a local console or validated rollback plan for risky network changes.
