@@ -12,7 +12,7 @@ Create a disposable file on Storage, delete it, and copy it back from Recycle Bi
 
 ## Syncthing
 
-Install a trusted Windows build from https://syncthing.net/downloads/ and arrange startup using the distribution's documented method. Open its local dashboard. Follow [the Syncthing chapter](../docs/10-syncthing.md) for pairing, local folder setup, listener settings and server address. Only pair the client with the central hub. Keep client versioning disabled if central retention is desired. Verify automatic startup after signing out or rebooting; the exact Windows startup mechanism was not audited.
+Install a trusted Windows build from https://syncthing.net/downloads/ and arrange startup using the distribution's documented method. Open its local dashboard. Follow [the Syncthing chapter](../docs/module-01-syncthing.md) for pairing, local folder setup, listener settings and server address. Only pair the client with the central hub. Keep client versioning disabled if central retention is desired. Verify automatic startup after signing out or rebooting; the exact Windows startup mechanism was not audited.
 
 ## Administration and wake
 
@@ -22,4 +22,4 @@ Windows SMB access, file transfers, Syncthing operations and SSH forwarding were
 
 ## Remote desktop and game streaming (optional)
 
-Install Moonlight on the viewing laptop or desktop. Connect Tailscale, add the Sunshine host using its own Tailscale address (not the Debian server address), and complete PIN pairing on the host. Follow the [complete streaming walkthrough](../docs/14-remote-streaming.md) for setup and testing.
+Install Moonlight on the viewing laptop or desktop. Connect Tailscale, add the Sunshine host using its own Tailscale address (not the Debian server address), and complete PIN pairing on the host. Follow the [complete streaming walkthrough](../docs/module-04-remote-streaming.md) for setup and testing.
