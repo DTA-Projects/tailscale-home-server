@@ -17,6 +17,8 @@ Start with the smallest read-only check. Avoid reinstalling services or deleting
 | SMB password rejected | Correct Samba account and saved client credentials |
 | Recycle share cannot delete | Expected read-only behavior; copy files back |
 | UpSnap ping errors | Verified unprivileged ping setting and service logs |
+| Moonlight host offline, stale entry or 409 | Check the host service, private host address, scoped Windows firewall and Sunshine logs; see [streaming troubleshooting](../docs/14-remote-streaming.md#troubleshooting) |
+| Debian USB will not boot | Check the verified ISO, Rufus DD mode, USB port and firmware boot menu; see [Debian installation](../docs/02-debian-installation.md) |
 | Slow transfer | CPU idle, tailscaled/smbd usage, wired link rate, disk I/O |
 | High cached RAM | Check available memory and swap rather than free memory alone |
 
