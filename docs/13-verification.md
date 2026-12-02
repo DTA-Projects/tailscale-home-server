@@ -1,8 +1,8 @@
-# 13 — Verify the completed installation
+# Verify installed optional modules
 
 [Home](../README.md)
 
-Run this checklist after setup and again after major changes or hardware replacement. Do not proceed to destructive tests without independent copies of important data.
+First complete [Base finish](base-finish.md). Run only checks for modules you actually installed; skip all others. Run this checklist after setup and again after major changes or hardware replacement. Do not proceed to destructive tests without independent copies of important data.
 
 ## Server checks
 
@@ -16,11 +16,10 @@ systemctl --failed
 systemctl is-active tailscaled nftables upsnap "syncthing@$(id -un)" smbd smartmontools power-loss-check.timer
 sudo journalctl -b -p err --no-pager
 sudo nft -c -f /etc/nftables.conf
-sudo testparm -s
 sudo ss -ltnp
 ```
 
-Optional services need only be active if installed. Expect no failed units. Review errors rather than assuming every warning is fatal. Check that the Syncthing GUI is localhost-only, UpSnap uses the server Tailscale address, and Samba and Syncthing transfer ports are protected by the firewall.
+Optional services need only be active if installed. Run `sudo testparm -s` only if Samba is installed. Expect no failed units. Review errors rather than assuming every warning is fatal. Check that the Syncthing GUI is localhost-only, UpSnap uses the server Tailscale address, and Samba and Syncthing transfer ports are protected by the firewall.
 
 ## Functional checklist
 
