@@ -1,0 +1,20 @@
+# Local audit material and credentials must never be committed.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+*.bak
+*.pre-migration
+*.original
+private/
+secrets/
+raw-audit/
+local/
+.stversions/
+.recycle/
+.DS_Store
+Thumbs.db
