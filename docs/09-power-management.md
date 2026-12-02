@@ -138,4 +138,4 @@ sudo smartctl -l selftest /dev/DEVICE
 
 For an extended test use `sudo smartctl -t long /dev/DEVICE`, inspect progress using `sudo smartctl -c /dev/DEVICE`, and inspect the self-test log after completion. Avoid rebooting during tests. A passing result does not guarantee future reliability. Keep serial numbers and raw SMART output private.
 
-The reference short tests passed. The extended test remains in progress at the time of writing.
+The reference short tests passed. The extended test completed without error on December 2, 2026. Overall health passed; reallocated, pending, uncorrectable and CRC error counts were zero.
