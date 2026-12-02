@@ -53,3 +53,7 @@ Keep the terminal open and visit http://127.0.0.1:18384/ in your local browser. 
 For UpSnap, connect to the tailnet and open http://SERVER_TAILSCALE_IP:8090/ after substituting your address.
 
 See [quick reference](../maintenance/quick-reference.md).
+
+## Base finish
+
+The administration setup is now complete. Continue to [Base finish](base-finish.md). The NAS paths, Syncthing dashboard and UpSnap URL above apply only after their optional modules are installed.
