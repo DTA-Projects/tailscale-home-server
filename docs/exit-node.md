@@ -18,7 +18,7 @@ sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
 sudo tailscale set --advertise-exit-node
 ```
 
-The base firewall already includes the reference forwarding rule from tailscale0 to the wired interface; inspect it rather than opening additional ports. Approve the advertised exit node in the Tailscale administration console. The owner internet grant in the base policy permits this optional role. Do not advertise subnet routes.
+The base firewall denies new forwarded connections. To enable the optional role, use a local console and the [firewall guide](06-firewall.md): back up /etc/nftables.conf, uncomment the forwarding rule in its forward chain (using the actual wired interface), validate with sudo nft -c -f /etc/nftables.conf, then apply with sudo nft -f /etc/nftables.conf. Never flush the ruleset. Verify owner SSH still works. Approve the advertised exit node in the Tailscale administration console. The owner internet grant in the base policy permits this optional role. Do not advertise subnet routes.
 
 ## Use and verify
 
@@ -27,6 +27,6 @@ On an authorized client, select the server from the Tailscale exit node menu. Ve
 > [!WARNING]
 > External-user isolation is not verified. Do not share the exit node with external users on the assumption that an internet-only grant guarantees physical LAN or IPv6 isolation.
 
-To disable advertisement, deselect the exit node on clients and run sudo tailscale set --advertise-exit-node=false on Debian. Remove the forwarding configuration and disable live forwarding only if no other installed workload needs it; review the firewall before changing rules.
+To disable advertisement, deselect the exit node on clients and run sudo tailscale set --advertise-exit-node=false on Debian. Remove the forwarding configuration and disable live forwarding only if no other installed workload needs it; review the firewall before changing rules. If no other workload requires that forwarding rule, comment it out again and validate and apply from the local console.
 
 Owner exit-node routing and live IPv4/IPv6 forwarding were verified on the reference server.
