@@ -29,19 +29,22 @@ You will need a spare server, a Windows preparation computer (for the Rufus walk
 
 ## Architecture
 
+The base is a private Debian server. The modules below extend it independently; Sunshine runs on a separate Windows host, not on Debian.
+
 ```mermaid
-flowchart LR
-    W[Windows desktop or laptop] --> T[Private Tailscale network]
-    P[Android phone] --> T
-    O[Other authorized devices] --> T
-    T --> H[Debian home server]
-    H --> D[Syncthing: synchronized files]
-    H --> S[Samba: on-demand storage]
-    H --> A[SSH and UpSnap]
-    A -->|Wake-on-LAN| G[Windows gaming desktop / Sunshine]
-    T <-->|Moonlight streaming| G
-    S --> R[Read-only deleted-file recovery]
+flowchart TB
+    C["Authorized clients: Windows · Android · other"] --> T["Private Tailscale network"]
+    T --> H["Debian home server"]
+    H --> B["Base: SSH / SFTP · updates · firewall"]
+    H --> D["Optional: Syncthing"]
+    H --> N["Optional: Samba NAS"]
+    H --> U["Optional: UpSnap"]
+    N --> R["Read-only recycle bin"]
+    U -->|Wake-on-LAN| G["Windows host: Sunshine"]
+    T <-->|Moonlight stream| G
 ```
+
+The optional storage modules create these directories:
 
 | Directory | Purpose |
 | --- | --- |
