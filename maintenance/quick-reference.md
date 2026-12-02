@@ -37,6 +37,10 @@ ssh -N -L 127.0.0.1:18384:127.0.0.1:8384 SERVER_USERNAME@SERVER_TAILSCALE_IP
 
 Leave the terminal open and browse to http://127.0.0.1:18384/ . Press Ctrl+C in the terminal to close the tunnel. The alternate local port avoids conflicts with a client's own Syncthing dashboard. SSH forwarding depends on server policy and must be tested; do not expose the GUI publicly as a workaround. Opening the dashboard through this exact tunnel and closing it with Ctrl+C were verified on Windows.
 
+## Remote desktop and gaming (optional)
+
+Connect Tailscale, wake the Windows host using UpSnap if necessary, then open Moonlight and select the paired desktop. Add new hosts using DESKTOP_TAILSCALE_IP, not SERVER_TAILSCALE_IP. The Sunshine management page is `https://localhost:47990/` on the Windows host itself. See [streaming setup and troubleshooting](../docs/14-remote-streaming.md).
+
 ## Restore a deleted NAS file
 
 Open the read-only Recycle Bin share. Copy the desired file back into Storage, preferably under a new name if a file already exists. Do not move it: the recovery share denies deletion. This recovery workflow was tested.
