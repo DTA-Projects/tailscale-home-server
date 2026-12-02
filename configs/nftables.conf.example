@@ -1,0 +1,26 @@
+#!/usr/sbin/nft -f
+table inet home_firewall
+delete table inet home_firewall
+table inet home_firewall {
+    chain input {
+        type filter hook input priority 10; policy drop;
+        iifname "lo" accept
+        ct state invalid drop
+        ct state established,related accept
+        iifname "tailscale0" accept
+        ip protocol icmp accept
+        meta l4proto ipv6-icmp accept
+        iifname "WIRED_INTERFACE" udp sport 67 udp dport 68 accept
+        iifname "WIRED_INTERFACE" udp sport 547 udp dport 546 accept
+        iifname "WIRED_INTERFACE" udp dport 41641 accept
+    }
+    chain forward {
+        type filter hook forward priority 10; policy drop;
+        ct state invalid drop
+        ct state established,related accept
+        iifname "tailscale0" oifname "WIRED_INTERFACE" accept
+    }
+    chain output {
+        type filter hook output priority 10; policy accept;
+    }
+}
