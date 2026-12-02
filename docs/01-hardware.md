@@ -1,6 +1,6 @@
 # 01 — Hardware selection and preparation
 
-[Home](../README.md) · Next: Debian installation (in preparation)
+[Home](../README.md) · [Next: Debian installation](02-debian-installation.md)
 
 ## Goal
 
@@ -72,4 +72,4 @@ Proceed to Debian installation only after identifying the correct target disk an
 
 ## Verification status
 
-Reference hardware and boot mode were checked on the running Debian system. Alternative hardware has not been independently tested. The extended disk self-test result is pending.
+Reference hardware and boot mode were checked on the running Debian system. Alternative hardware has not been independently tested. The extended disk self-test completed without error on December 2, 2026; overall SMART health passed.
