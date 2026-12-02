@@ -19,9 +19,9 @@ Use the returned address wherever SERVER_TAILSCALE_IP appears below. Connect the
 | Service | Address or connection |
 | --- | --- |
 | UpSnap | `http://SERVER_TAILSCALE_IP:8090/` |
-| Syncthing server GUI | `http://127.0.0.1:8384/` after SSH forwarding |
-| Samba Storage | `\\\\SERVER_TAILSCALE_IP\\Storage` |
-| Samba Recycle Bin (read-only) | `\\\\SERVER_TAILSCALE_IP\\Recycle Bin` |
+| Syncthing server GUI | `http://127.0.0.1:18384/` after SSH forwarding |
+| Samba Storage | `\\SERVER_TAILSCALE_IP\Storage` |
+| Samba Recycle Bin (read-only) | `\\SERVER_TAILSCALE_IP\Recycle Bin` |
 | SSH | `ssh SERVER_USERNAME@SERVER_TAILSCALE_IP` |
 | SFTP | `sftp SERVER_USERNAME@SERVER_TAILSCALE_IP` |
 
@@ -35,7 +35,7 @@ The server GUI is deliberately bound to localhost. From a client terminal with a
 ssh -N -L 127.0.0.1:18384:127.0.0.1:8384 SERVER_USERNAME@SERVER_TAILSCALE_IP
 ```
 
-Leave the terminal open and browse to http://127.0.0.1:18384/ . Press Ctrl+C in the terminal to close the tunnel. The alternate local port avoids conflicts with a client's own Syncthing dashboard. SSH forwarding depends on server policy and must be tested; do not expose the GUI publicly as a workaround. The server GUI binding is verified, but this specific alternate-port command still needs a functional test.
+Leave the terminal open and browse to http://127.0.0.1:18384/ . Press Ctrl+C in the terminal to close the tunnel. The alternate local port avoids conflicts with a client's own Syncthing dashboard. SSH forwarding depends on server policy and must be tested; do not expose the GUI publicly as a workaround. Opening the dashboard through this exact tunnel and closing it with Ctrl+C were verified on Windows.
 
 ## Restore a deleted NAS file
 
@@ -86,6 +86,10 @@ systemctl is-active tailscaled nftables upsnap syncthing@debian smbd smartmontoo
 Replace debian in the Syncthing unit name if you installed it for another user. Check recent service errors with `sudo journalctl -b -p err --no-pager`. Use `top` for live CPU and memory usage; press q to exit.
 
 For disk health, first identify your disk using `lsblk`, then run `sudo smartctl -a /dev/DEVICE` with the correct whole-disk device. Do not assume the reference disk name is universal.
+
+## Additional administration commands
+
+On Debian, use `sudo smartctl -l selftest /dev/DEVICE` to inspect completed disk tests, and `sudo smartctl -c /dev/DEVICE` for progress. Use `sudo nft list table inet home_firewall` to inspect the custom firewall without changing it. Validate Samba with `sudo testparm -s`. To restart an individual application after completing transfers, use `sudo systemctl restart upsnap`, `sudo systemctl restart smbd` or `sudo systemctl restart syncthing@SERVER_USERNAME` after substitution. For a planned reboot use `sudo reboot` only when transfers and disk tests have finished.
 
 ## Important limitations
 
