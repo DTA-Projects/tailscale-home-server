@@ -31,6 +31,7 @@ Optional services need only be active if installed. Expect no failed units. Revi
 | SFTP round trip | Uploaded and downloaded hashes match |
 | Exit node | Client internet routing works when selected |
 | Wake-on-LAN | Authorized client can wake target |
+| Optional Sunshine/Moonlight | Pair and stream desktop with working input/audio; repeat [streaming checkpoint](14-remote-streaming.md#final-checkpoint) |
 | Syncthing | Create, edit and delete a disposable file across clients |
 | Syncthing versions | Incoming deletion appears in server history |
 | GUI tunnel | Dashboard accessible on local port 18384; Ctrl+C closes tunnel |
