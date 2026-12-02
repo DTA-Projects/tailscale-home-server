@@ -25,7 +25,7 @@ Follow the authentication URL privately. Install Tailscale on your client device
 sudo tailscale set --auto-update
 ```
 
-Exit-node advertisement and IP forwarding are not required for the base. Leave them disabled on a fresh base installation; see the [optional exit-node module](exit-node.md) if needed later.
+Exit-node advertisement and IP forwarding are not required for the base. Leave them disabled on a fresh base installation; see the [optional exit-node module](module-05-exit-node.md) if needed later.
 
 ## Access policy
 
