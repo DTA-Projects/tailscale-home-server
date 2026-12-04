@@ -1,5 +1,5 @@
-site_name: Tailscale-Based Home Server
-site_description: A modular, beginner-friendly Debian home server guide built around private Tailscale networking, with no router port forwarding required.
+site_name: Debian Home Server with Tailscale
+site_description: Build a private Debian home server with Tailscale, with no router port forwarding. Add a Samba NAS, Syncthing, or Wake-on-LAN as needed.
 site_url: https://dta-projects.github.io/tailscale-home-server/
 repo_url: https://github.com/DTA-Projects/tailscale-home-server
 repo_name: DTA-Projects/tailscale-home-server
@@ -8,6 +8,7 @@ site_dir: site
 use_directory_urls: true
 theme:
   name: material
+  custom_dir: website/overrides
   font: false
   palette:
     - scheme: slate

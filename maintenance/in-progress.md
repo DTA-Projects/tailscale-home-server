@@ -54,6 +54,14 @@ This page records current priorities, open decisions and experiments. It is not 
 - [ ] Test from an authorized external account and confirm that an unshared or revoked guest cannot reach the portal, wake the host or connect to the services. Confirm allowed guests cannot reach admin interfaces, unrelated ports, other devices or the home LAN.
 - [ ] Test wake, service readiness, direct media playback and game connections, repeated requests, startup timeout and recovery. Verify that active sessions keep the host up, returning activity cancels pending shutdown and a fully idle host shuts down cleanly and can be woken again. Record sanitized results only.
 
+## Search visibility
+
+- [x] Check the public GitHub About fields, documentation homepage, canonical URL, sitemap and crawler rules.
+- [ ] Publish the README and MkDocs metadata updates, then check the deployed titles, descriptions, canonical URLs and sitemap.
+- [ ] Verify the GitHub Pages URL-prefix property in Google Search Console with an owner account and submit `sitemap.xml`.
+- [ ] Inspect the homepage and key setup guides in Search Console. Track indexing, search impressions and clicks as data becomes available.
+- Keep repository topics and public summaries aligned with the [verification roadmap](roadmap.md).
+
 ## Later ideas
 
 - Improve wired connectivity and evaluate hardware upgrades when justified.

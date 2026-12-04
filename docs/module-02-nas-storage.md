@@ -1,3 +1,7 @@
+---
+description: "Set up a Samba NAS on Debian, access it over Tailscale, and verify the read-only deleted-file recovery share."
+---
+
 # Optional module — Samba NAS and protected recycle bin
 
 [Home](../README.md) · [Quick reference](../maintenance/quick-reference.md)

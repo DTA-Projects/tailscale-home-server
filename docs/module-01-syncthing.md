@@ -1,3 +1,7 @@
+---
+description: "Set up Syncthing on a Debian home server over Tailscale and verify file synchronization and server-side versioning."
+---
+
 # Optional module — Syncthing
 
 [Home](../README.md) · [Remote access](07-remote-access.md)

@@ -1,3 +1,7 @@
+---
+description: "Connect a Debian home server to your private Tailscale network and verify access from an authorized device."
+---
+
 # 05 — Tailscale private networking
 
 [Home](../README.md) · [Previous](04-networking.md)
