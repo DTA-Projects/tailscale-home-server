@@ -19,6 +19,7 @@ PAGES = [
     "maintenance/quick-reference.md", "maintenance/routine-maintenance.md",
     "maintenance/troubleshooting.md", "maintenance/hardware-migration.md",
     "maintenance/disaster-recovery.md", "maintenance/roadmap.md",
+    "maintenance/in-progress.md",
     "configs/README.md",
 ]
 ASSETS = [
