@@ -12,6 +12,8 @@ The goal is to make a fresh installation or future hardware replacement possible
 
 **[Everyday commands and service access](maintenance/quick-reference.md)** · **[Hardware migration](maintenance/hardware-migration.md)** · **[Troubleshooting](maintenance/troubleshooting.md)**
 
+**[In progress / ideas — living project worklog](maintenance/in-progress.md)**
+
 ## Why a Tailscale-based home server?
 
 Tailscale is the networking foundation of this guide, not an optional add-on. It connects the server and authorized personal devices through a private, encrypted WireGuard-based network (tailnet), even when they are on different internet connections. No public IP address or inbound router port forwarding is required for the documented setup.
