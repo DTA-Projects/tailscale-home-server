@@ -42,6 +42,12 @@ This page records current priorities, open decisions and experiments. It is not 
 - Improve wired connectivity and evaluate hardware upgrades when justified.
 - Explore a separate higher-performance host for media and game services; keep the lightweight base independent.
 - Expand client support and automate verified installation and recovery checks.
+- **Optional Proton VPN privacy gateway (proposed, untested).** Let authorized devices opt in to a Tailscale exit node that sends their public internet traffic through Proton VPN while preserving their existing tailnet permissions.
+  - Prefer a separate exit node on a dedicated VM or host so the experiment is isolated from the home server and its current exit node. Start with a [WireGuard configuration from Proton VPN's Free plan](https://protonvpn.com/support/wireguard-configurations).
+  - Verify that public IPv4 egress uses Proton and that public DNS queries stay inside the tunnel while authorized tailnet name resolution still works. Verify that public IPv6 goes through Proton or is blocked. Check for DNS and IPv6 leaks from a client.
+  - Require a fail-closed kill switch that blocks forwarded internet traffic, including DNS, whenever the Proton tunnel is unavailable. Test startup, tunnel loss, reboot and reconnection for fallback to the home WAN.
+  - Test with a separate authorized external account. Confirm internet access through Proton and verify that the account cannot reach the gateway's local services, the home server, other tailnet devices or the home LAN.
+  - Compare throughput, latency and gateway CPU use against the existing exit node. Record only sanitized results. Keep credentials, WireGuard private keys, live configurations, private network identifiers and personally identifiable information out of Git and shared test artifacts.
 
 ## Working conventions
 
