@@ -88,6 +88,8 @@ def main():
     style = DEST / "stylesheets/extra.css"
     style.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "website/stylesheets/extra.css", style)
+    verification = ROOT / "website/googlea4f3fa119a576b94.html"
+    shutil.copyfile(verification, DEST / verification.name)
     print(f"Staged {len(PAGES)} pages and {len(ASSETS)} public examples.")
 
 if __name__ == "__main__":
