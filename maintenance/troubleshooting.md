@@ -14,6 +14,7 @@ Start with the smallest read-only check. Avoid reinstalling services or deleting
 | Syncthing dashboard unavailable | SSH tunnel running, local port 18384, server GUI on 8384 |
 | SMB port unavailable | smbd status, ss listeners, Tailscale connectivity and firewall |
 | Samba binds only localhost | Virtual interface detection; see NAS chapter for verified alternative |
+| Explorer or Firefox file picker freezes while the SMB server is offline | Disconnect old SMB drive mappings and use [Windows network locations](../clients/windows.md#smb-network-locations) |
 | SMB password rejected | Correct Samba account and saved client credentials |
 | Recycle share cannot delete | Expected read-only behavior; copy files back |
 | UpSnap ping errors | Verified unprivileged ping setting and service logs |

@@ -75,7 +75,7 @@ Edit /etc/samba/smb.conf using sudo nano, replacing SERVER_USERNAME in both shar
 
 The two network ranges are Tailscale's shared address ranges, not individual device addresses or authorization boundaries. The host firewall and tailnet access policy are essential. The reference initially tried binding Samba to tailscale0, but only loopback listeners appeared; the above configuration resolved this. It listens on all interfaces, while host restrictions and the firewall limit access. Do not copy it without the preceding firewall configuration.
 
-The recycle module archives SMB deletions; the veto rule hides and blocks the recovery directory within the writable share. A separate read-only share permits recovery by copying. This does not restrict the Linux account through SSH/SFTP and does not protect ordinary overwrites or disk failure. There is no automatic recycle expiration.
+The recycle module archives SMB deletions; the veto rule hides and blocks the recovery directory within the writable share. A separate read-only share permits recovery by copying. This does not restrict the Linux account through SSH/SFTP and does not protect ordinary overwrites or disk failure. The reference server runs a separate daily cleanup job with a 30-day retention policy.
 
 ## Create credentials and start
 
@@ -110,9 +110,24 @@ Test-NetConnection SERVER_TAILSCALE_IP -Port 445
 Test-NetConnection SERVER_LAN_IP -Port 445
 ```
 
-Expected: true for Tailscale, false for the physical LAN address. Do not continue if the physical LAN connection succeeds unexpectedly. Map Storage and Recycle Bin using the Windows guide; Android users can use Material Files.
+Expected: true for Tailscale, false for the physical LAN address. Do not continue if the physical LAN connection succeeds unexpectedly. Add Storage and Recycle Bin as [Windows network locations](../clients/windows.md#smb-network-locations); Android users can use Material Files.
 
 Create a disposable file in Storage, delete it, confirm it appears in Recycle Bin, copy it back to Storage and verify you cannot modify or delete the recycled copy. Confirm .recycle is inaccessible through Storage. Test a cellular connection with Wi-Fi off and Tailscale on. The reference verified Windows and Android access, cellular access, LAN IPv4 blocking, recycling and read-only recovery. External-user isolation is still unverified.
+
+## Recycle bin retention
+
+The reference server uses a daily systemd timer to permanently remove expired items from `/srv/storage/.recycle`. Restore needed files by copying them from the read-only Recycle Bin share before the 30-day retention window ends. Samba's recycle module moves deleted files into the bin. The scheduled cleanup is configured separately.
+
+On Debian, list timers and locate the installed recycle cleanup timer. Substitute its local timer and service names in the remaining commands. These checks are read-only.
+
+```bash
+systemctl list-timers --all
+systemctl is-enabled RECYCLE_TIMER.timer
+systemctl cat RECYCLE_TIMER.timer RECYCLE_SERVICE.service
+sudo journalctl -u RECYCLE_SERVICE.service --no-pager -n 30
+```
+
+Verify that the timer is enabled and has a next run, that its schedule is daily, and that the cleanup command targets only the recycle directory with the intended 30-day cutoff. After a scheduled run, check the service log for successful completion.
 
 ## Maintenance and rollback
 

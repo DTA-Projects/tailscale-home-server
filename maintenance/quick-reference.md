@@ -25,7 +25,7 @@ Use the returned address wherever SERVER_TAILSCALE_IP appears below. Connect the
 | SSH | `ssh SERVER_USERNAME@SERVER_TAILSCALE_IP` |
 | SFTP | `sftp SERVER_USERNAME@SERVER_TAILSCALE_IP` |
 
-These are address templates, not live public links. On Windows, the reference drive letters are S: for Storage and R: for Recycle Bin if available. On Android, use SMB in Material Files with the server address, port 445 and your Samba credentials. Add shortcuts to the two shares.
+These are address templates, not live public links. On Windows, add the two shares as [network locations](../clients/windows.md#smb-network-locations). On Android, use SMB in Material Files with the server address, port 445 and your Samba credentials. Add shortcuts to the two shares.
 
 ### Syncthing server dashboard
 
@@ -46,6 +46,8 @@ Connect Tailscale, wake the Windows host using UpSnap if necessary, then open Mo
 Open the read-only Recycle Bin share. Copy the desired file back into Storage, preferably under a new name if a file already exists. Do not move it: the recovery share denies deletion. This recovery workflow was tested.
 
 ## Empty the NAS recycle bin
+
+The [scheduled cleanup](../docs/module-02-nas-storage.md#recycle-bin-retention) applies the 30-day retention policy. The manual procedure below removes all recycled items regardless of age.
 
 Run on Debian as the storage owner. This is permanent; do not run it unless you have reviewed the contents and retained any needed files. Pause client deletions during cleanup.
 

@@ -4,11 +4,16 @@
 
 Install Tailscale from its official download page and sign into the authorized tailnet. Keep the server's Tailscale IP and Linux username privately recorded. Replace SERVER_TAILSCALE_IP and SERVER_USERNAME in examples.
 
-## Network drives
+## SMB network locations
 
-In File Explorer, select This PC, open the three-dot menu, choose Map network drive, and select a free drive letter (S: is an example). Enter `\\SERVER_TAILSCALE_IP\Storage`. Enable reconnect at sign-in and use different credentials if needed. Enter the Samba username and unique Samba password; save credentials only on a trusted personal PC. Repeat with a free letter (R: is an example) and `\\SERVER_TAILSCALE_IP\Recycle Bin`. Windows may reuse the same credentials. Never replace an existing drive mapping unintentionally.
+1. Connect Tailscale. If you previously mapped Storage or Recycle Bin to drive letters, open **This PC** in File Explorer, right-click each old mapping and choose **Disconnect**.
+2. In **This PC**, choose **Add a network location** from the three-dot menu or the context menu. In the wizard, choose **Choose a custom network location** and enter `\\SERVER_TAILSCALE_IP\Storage`.
+3. Name it **Storage**. If prompted, sign in with the Samba username and password. Save credentials only on a trusted personal PC.
+4. Repeat for `\\SERVER_TAILSCALE_IP\Recycle Bin` and name it **Recycle Bin**. Open both shortcuts from **This PC**.
 
-Create a disposable file on Storage, delete it, and copy it back from Recycle Bin. The latter must deny modifications and deletions. If a drive appears disconnected at sign-in, verify Tailscale is connected before troubleshooting SMB. In PowerShell, Test-NetConnection SERVER_TAILSCALE_IP -Port 445 checks TCP connectivity.
+On the reference Windows client, replacing persistent drive mappings resolved the File Explorer and Firefox file-dialog freezes seen when the server was offline. After switching, check that Explorer and the Firefox file picker open with the server unreachable. Reconnect Tailscale before opening the shortcuts. If SMB is still unreachable, run `Test-NetConnection SERVER_TAILSCALE_IP -Port 445` in PowerShell.
+
+Create a disposable file in Storage, delete it and copy it back from Recycle Bin. The recovery share should deny modifications and deletions.
 
 ## Syncthing
 

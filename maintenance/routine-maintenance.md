@@ -13,7 +13,7 @@ sudo journalctl -b -p err --no-pager
 sudo du -sh /srv/drive/.stversions /srv/storage/.recycle
 ```
 
-Samba recycled files do not expire automatically. Review and restore any needed files before manually emptying the bin using the quick reference. Syncthing staggered retention is up to 365 days; it does not archive changes made directly on the server.
+The reference Samba recycle bin has 30-day retention with daily cleanup. Review the [timer and service log](../docs/module-02-nas-storage.md#recycle-bin-retention) during routine maintenance and restore needed files before they expire. Syncthing staggered retention is up to 365 days; it does not archive changes made directly on the server.
 
 ## Periodic disk checks
 
