@@ -82,4 +82,5 @@ nav:
       - Disaster recovery: maintenance/disaster-recovery.md
       - Configuration templates: configs/README.md
       - Roadmap: maintenance/roadmap.md
+      - In progress / ideas: maintenance/in-progress.md
       - Documentation standards: CONTRIBUTING.md
