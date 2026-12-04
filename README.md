@@ -4,7 +4,7 @@
 
 **Build a private, modular home server with Debian and Tailscale — without exposing application services to the public internet or configuring router port forwarding.**
 
-A beginner-friendly, step-by-step guide to turning spare hardware into a remotely accessible home server. Start with a minimal Tailscale-connected base, then add only the services you need: file synchronization, NAS storage, remote wake-up, game streaming or an exit node.
+A beginner-friendly, step-by-step guide to turning spare hardware into a remotely accessible home server. Start with [Debian and Tailscale](#base-installation), then add [Syncthing file synchronization](docs/module-01-syncthing.md), [Samba NAS storage](docs/module-02-nas-storage.md), [Wake-on-LAN with UpSnap](docs/module-03-wake-on-lan.md), or a [Tailscale exit node](docs/module-05-exit-node.md) as needed.
 
 The goal is to make a fresh installation or future hardware replacement possible without relying on undocumented configuration changes.
 

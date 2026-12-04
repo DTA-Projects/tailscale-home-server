@@ -1,3 +1,7 @@
+---
+description: "Configure a Debian home server as a Tailscale exit node and verify internet routing from an authorized device."
+---
+
 # Optional module — Tailscale exit node
 
 [Home](../README.md) · [Module catalog](09-module-catalog.md)

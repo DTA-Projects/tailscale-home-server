@@ -1,3 +1,7 @@
+---
+description: "Set up UpSnap on your Debian home server to wake a compatible computer over the local network from an authorized Tailscale device."
+---
+
 # Optional module — Wake-on-LAN with UpSnap
 
 [Home](../README.md) · [Remote access](07-remote-access.md)
