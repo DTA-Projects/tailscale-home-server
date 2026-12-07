@@ -1,6 +1,6 @@
 # In progress / ideas
 
-Living project worklog and planning context. Last updated: 2026-12-04.
+Living project worklog and planning context. Last updated: 2026-12-07.
 
 This page records current priorities, open decisions and experiments. It is not an installation guide or proof that proposed features work. See the [roadmap](roadmap.md) for the verification baseline.
 
@@ -18,6 +18,15 @@ This page records current priorities, open decisions and experiments. It is not 
 - Compare direct pairing and introducer functionality; preserve intended private network access.
 - Test synchronization with the server offline, conflict handling and reconnection. Keep SMB for on-demand bulk storage.
 - Synchronization and versioning are not substitutes for independent backups.
+
+### Optional Game Mod Library (planned, unverified)
+
+- Reuse existing SMB storage over Tailscale for private, on-demand archives of portable Mod Organizer 2 (MO2) installations. Start with Tale of Two Wastelands; extend to classic Oblivion, Fallout 4 and Skyrim as needed. Keep active games and mod installations on local client storage rather than running them over SMB.
+- Check NAS capacity before copying. Close games and MO2 before capturing snapshots. Inventory mods, profiles, load order, configuration, overwrite contents, external tool outputs and required game-root modifications; record game versions and dependencies. Treat download archives as optional for space savings. Exclude credentials, tokens and personal data from shared documentation and Git.
+- Test restoring a snapshot on a second Windows device with its own legitimate game installation, adjusting absolute paths and reinstalling required root components as needed. Verify launch and gameplay before calling the backup complete. Keep snapshots private and respect mod redistribution terms.
+- Add the laptop to the trusted Syncthing mesh with the desktop and always-online server. Use separate per-game save folders, including MO2 profile-specific saves where applicable; identify actual save locations before configuring. Enable versioning on an appropriate peer, test with disposable saves, and avoid concurrent play or switching devices before sync completes. Do not synchronize live MO2 installations wholesale.
+- Restrict SMB and save folders to authorized personal devices; no guest access. Include the library and saves in independent backup planning. No new server daemon is required for the initial module.
+- Verification: check capacity, archive TTW, restore to laptop, test save synchronization in both directions and with the server offline, test conflict recovery, then publish sanitized module documentation and roadmap updates.
 
 ### Independent backups (planned)
 
