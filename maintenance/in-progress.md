@@ -12,6 +12,17 @@ This page records current priorities, open decisions and experiments. It is not 
 
 ## Next development
 
+### Portable Mod Instances / Game Mod Library
+
+**Iteration 1 complete (2026-12-15).** The owner launched VNV and TTW on the same Windows desktop, restored VNV profile ordering and tested separate shortcuts. See the [folder tree and recovery procedure](../docs/portable-mod-instances.md).
+
+- Verify the first private SMB copy of both modlists, then restore TTW to the laptop and confirm game paths, root dependencies, utilities, gameplay and save recovery. Test both VNV profiles separately. Keep local installations for play.
+- Record capacity and transfer performance, compare archive contents and decide snapshot naming, integrity checks and retention. Verify the shared game files and VNV BSA output before automating anything.
+- Add the laptop to the trusted Syncthing mesh with the desktop and always-online server. Use separate per-game save folders, including MO2 profile-specific saves where applicable; identify actual save locations before configuring. Enable versioning on an appropriate peer, test with disposable saves, and avoid concurrent play or switching devices before sync completes. Do not synchronize live MO2 installations wholesale.
+- Restrict SMB and save folders to authorized personal devices; no guest access. Include the library and saves in independent backup planning. No new server daemon is required for the initial module.
+- Plan an optional PowerShell restoration helper with a shared prerequisite checker and per-game manifests for portable MO2 packages. Detect Steam libraries and validate game editions/versions; check required Visual C++ runtimes and other documented prerequisites, using official sources and verified installers. Inventory manual root files and tools, deploy only allowlisted files, back up conflicting files, and run required patchers only when applicable and not already applied. Support dry-run, clear logs without private identifiers, explicit elevation where needed, repeatable execution, and failure recovery. Preserve user saves and existing installations; do not include vanilla game files, credentials, or redistributable third-party binaries in Git. Validate each game on a clean client before publishing scripts as supported. Start with TTW, then extend to the other games.
+- Test save sync in both directions, offline play and conflict recovery. Record results in the guide and roadmap before expanding to Oblivion, Fallout 4 or Skyrim.
+
 ### Syncthing topology (proposed)
 
 - Evaluate a full mesh of trusted personal devices, retaining the server as an always-online peer rather than a required hub.
@@ -75,18 +86,6 @@ Exploratory concepts to revisit after the core reliability and backup milestones
   - Require a fail-closed kill switch that blocks forwarded internet traffic, including DNS, whenever the Proton tunnel is unavailable. Test startup, tunnel loss, reboot and reconnection for fallback to the home WAN.
   - Test with a separate authorized external account. Confirm internet access through Proton and verify that the account cannot reach the gateway's local services, the home server, other tailnet devices or the home LAN.
   - Compare throughput, latency and gateway CPU use against the existing exit node. Record only sanitized results. Keep credentials, WireGuard private keys, live configurations, private network identifiers and personally identifiable information out of Git and shared test artifacts.
-
-### Portable Mod Instances / Game Mod Library (exploratory, unverified)
-
-- Goal: keep self-contained, portable MO2 instances that can be archived and restored across personal Windows devices without rebuilding mod lists. This is a working idea, not a finalized design or implementation commitment.
-- Candidate approach: reuse existing SMB storage over Tailscale for private, on-demand archives of portable Mod Organizer 2 (MO2) installations. Start with Tale of Two Wastelands; extend to classic Oblivion, Fallout 4 and Skyrim as needed. Keep active games and mod installations on local client storage rather than running them over SMB.
-- Check NAS capacity before copying. Close games and MO2 before capturing snapshots. Inventory mods, profiles, load order, configuration, overwrite contents, external tool outputs and required game-root modifications; record game versions and dependencies. Treat download archives as optional for space savings. Exclude credentials, tokens and personal data from shared documentation and Git.
-- Test restoring a snapshot on a second Windows device with its own legitimate game installation, adjusting absolute paths and reinstalling required root components as needed. Verify launch and gameplay before calling the backup complete. Keep snapshots private and respect mod redistribution terms.
-- Add the laptop to the trusted Syncthing mesh with the desktop and always-online server. Use separate per-game save folders, including MO2 profile-specific saves where applicable; identify actual save locations before configuring. Enable versioning on an appropriate peer, test with disposable saves, and avoid concurrent play or switching devices before sync completes. Do not synchronize live MO2 installations wholesale.
-- Restrict SMB and save folders to authorized personal devices; no guest access. Include the library and saves in independent backup planning. No new server daemon is required for the initial module.
-- Plan an optional PowerShell restoration helper with a shared prerequisite checker and per-game manifests for portable MO2 packages. Detect Steam libraries and validate game editions/versions; check required Visual C++ runtimes and other documented prerequisites, using official sources and verified installers. Inventory manual root files and tools, deploy only allowlisted files, back up conflicting files, and run required patchers only when applicable and not already applied. Support dry-run, clear logs without private identifiers, explicit elevation where needed, repeatable execution, and failure recovery. Preserve user saves and existing installations; do not include vanilla game files, credentials, or redistributable third-party binaries in Git. Validate each game on a clean client before publishing scripts as supported. Start with TTW, then extend to the other games.
-- Open design decisions: instance directory layout and package format; local game path portability; which artifacts to archive versus synchronize; snapshot naming, integrity checks and retention; storage capacity and transfer performance; and the scope of any restoration helper. Validate these with one TTW proof of concept before standardizing the module.
-- Verification: check capacity, archive TTW, restore to laptop, test save synchronization in both directions and with the server offline, test conflict recovery, then publish sanitized module documentation and roadmap updates.
 
 ## Working conventions
 

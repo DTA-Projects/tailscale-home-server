@@ -133,6 +133,10 @@ sudo journalctl -u RECYCLE_SERVICE.service --no-pager -n 30
 
 Verify that the timer is enabled and has a next run, that its schedule is daily, and that the cleanup command targets only the recycle directory with the intended 30-day cutoff. After a scheduled run, check the service log for successful completion.
 
+## Example archive
+
+See [Portable mod instances](portable-mod-instances.md) for the Windows folder tree, MO2 profile recovery and a second-PC restore test using this share.
+
 ## Maintenance and rollback
 
 See the quick reference for safe manual recycle cleanup. If the share fails, check sudo testparm -s, systemctl status smbd, and sudo journalctl -u smbd -n 50 --no-pager. Do not weaken the firewall to troubleshoot. To disable NAS access, stop and disable smbd. Restore the original configuration only after reviewing its broader default shares and exposure risks. Preserve the data and recycle directories separately from configuration changes.

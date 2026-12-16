@@ -93,6 +93,7 @@ After Base Finish, install only the services you need. The [module catalog](docs
 | --- | --- |
 | [Syncthing](docs/module-01-syncthing.md) | File synchronization |
 | [Samba NAS](docs/module-02-nas-storage.md) | On-demand network storage |
+| [Portable mod instances](docs/portable-mod-instances.md) | Local VNV and TTW setups with a private Samba archive workflow |
 | [UpSnap](docs/module-03-wake-on-lan.md) | Remote Wake-on-LAN |
 | [Sunshine and Moonlight](docs/module-04-remote-streaming.md) | Remote streaming |
 | [Tailscale exit node](docs/module-05-exit-node.md) | Internet routing |

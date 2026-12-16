@@ -66,6 +66,7 @@ nav:
       - Choose your modules: docs/09-module-catalog.md
       - Syncthing: docs/module-01-syncthing.md
       - Samba NAS: docs/module-02-nas-storage.md
+      - Portable mod instances: docs/portable-mod-instances.md
       - Wake-on-LAN: docs/module-03-wake-on-lan.md
       - Sunshine and Moonlight: docs/module-04-remote-streaming.md
       - Tailscale exit node: docs/module-05-exit-node.md
