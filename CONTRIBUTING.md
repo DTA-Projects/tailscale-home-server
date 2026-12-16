@@ -8,6 +8,18 @@ Assume a reader has never administered a Linux server. Every installation chapte
 
 Never commit real IP addresses, MAC addresses, account identifiers, device IDs, serial numbers, credentials, tokens, private keys, authentication databases, personal file names or unsanitized logs. Inspect diagrams, screenshots and file metadata too. Use clearly explained placeholders, reserved documentation addresses when examples require addresses, and synthetic examples. Do not publish raw Syncthing state or Samba credential databases. Review content before committing: removing a secret in a later commit does not remove it from Git history.
 
+## Automatic privacy check
+
+Run `python3 tools/check_privacy.py` from the repository root after staging changes. On Windows use `python` if needed. This reads the entire Git index, including staged versions of files with additional unstaged edits. A clean check exits with zero.
+
+To check every normal commit in an Ubuntu clone, review the hook and run `git config --local core.hooksPath .githooks`. First check `git config --get core.hooksPath` and any existing hooks. If you already have a hook setup, add the Python command to your existing pre-commit hook instead. To undo a new local setting, run `git config --local --unset core.hooksPath`. Configure each clone separately.
+
+GitHub Actions checks the tracked snapshot on branch pushes and pull requests. A failed check stops the Pages build. Actions runs after GitHub receives the commit, so a public push may already disclose a value. Rotate exposed credentials promptly even if a later commit removes them.
+
+Diagnostics give a one-based file number, line and category without quoting sensitive content. In Ubuntu, use `git ls-files | cat -n` locally to find the file. Replace private values with placeholders and stage the fix. The rules flag network addresses, MACs, tailnet names, device IDs, email addresses, common credential formats and user paths. They permit reserved documentation ranges, the documented resolver addresses and shared network prefixes. Unsupported binary content requires review and blocks publication.
+
+Review names, identifying details and commit metadata manually. The check covers the staged snapshot only. It cannot detect every secret, inspect older revisions or enforce local hooks on other computers. Run `python3 tools/test_privacy.py` after changing a rule.
+
 ## Evidence and change control
 
 - **Verified:** successfully tested on the reference implementation, with scope stated.

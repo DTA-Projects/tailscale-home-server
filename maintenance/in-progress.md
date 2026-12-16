@@ -6,6 +6,8 @@ This page records current priorities, open decisions and experiments. It is not 
 
 ## Active verification
 
+- [ ] Enable the [local privacy hook](../CONTRIBUTING.md#automatic-privacy-check) in the Ubuntu development clone and confirm it catches a synthetic staged example before pushing.
+
 - [ ] Test external exit-node access with a separate authorized account: internet access must work; server services, other tailnet devices and home LAN must remain inaccessible.
 - [ ] Complete the second RTC wake/power recovery experiment. Initial scheduled wake after shutdown succeeded in a user-reported test; actual AC-loss recovery is not yet established.
 - [ ] Validate power-loss shutdown, cancellation, restoration and service/client reconnection. Document only reproducible results.

@@ -24,6 +24,10 @@ Status of the reference implementation with updates through December 16, 2026. T
 | Additional client platforms | Planned | Do not label untested platforms verified |
 | Full clean-install reproduction | Planned | Audit and test installation chapters |
 
+## Repository safeguards
+
+The [privacy check](../CONTRIBUTING.md#automatic-privacy-check) scans staged files locally and checks the repository before Pages publication. Each clone needs its own hook activation.
+
 ## Next milestones
 
 - Implement independent backups when a separate destination is available, then test restoration.
