@@ -1,6 +1,6 @@
 # In progress / ideas
 
-Living project worklog and planning context. Last updated: 2026-12-15.
+Living project worklog and planning context. Last updated: 2026-12-16.
 
 This page records current priorities, open decisions and experiments. It is not an installation guide or proof that proposed features work. See the [roadmap](roadmap.md) for the verification baseline.
 
@@ -14,9 +14,14 @@ This page records current priorities, open decisions and experiments. It is not 
 
 ### Portable Mod Instances / Game Mod Library
 
-**Iteration 1 complete (2026-12-15).** The owner launched VNV and TTW on the same Windows desktop, restored VNV profile ordering and tested separate shortcuts. See the [folder tree and recovery procedure](../docs/portable-mod-instances.md).
+**Minecraft added (2026-12-16).** The owner reports stable Vanilla Plus survival play on the Windows desktop. The [Prism setup and restore test](../docs/portable-mod-instances.md#minecraft-java-with-prism-launcher) cover the local instance layout and private SMB archive.
 
-- Verify the first private SMB copy of both modlists, then restore TTW to the laptop and confirm game paths, root dependencies, utilities, gameplay and save recovery. Test both VNV profiles separately. Keep local installations for play.
+- Verify the Minecraft snapshot on SMB and restore it to a fresh laptop directory. Test shader loading and a disposable world save/reload before considering Syncthing for closed worlds.
+- Keep the proposed Hypixel 1.8.9 setup in a separate instance. It has not been tested.
+
+**Fallout iteration 1 complete (2026-12-15).** The owner launched VNV and TTW on the same Windows desktop, restored VNV profile ordering and tested separate shortcuts. See the [folder tree and recovery procedure](../docs/portable-mod-instances.md).
+
+- Verify the first private SMB copy of both Fallout modlists, then restore TTW to the laptop and confirm game paths, root dependencies, utilities, gameplay and save recovery. Test both VNV profiles separately. Keep local installations for play.
 - Record capacity and transfer performance, compare archive contents and decide snapshot naming, integrity checks and retention. Verify the shared game files and VNV BSA output before automating anything.
 - Add the laptop to the trusted Syncthing mesh with the desktop and always-online server. Use separate per-game save folders, including MO2 profile-specific saves where applicable; identify actual save locations before configuring. Enable versioning on an appropriate peer, test with disposable saves, and avoid concurrent play or switching devices before sync completes. Do not synchronize live MO2 installations wholesale.
 - Restrict SMB and save folders to authorized personal devices; no guest access. Include the library and saves in independent backup planning. No new server daemon is required for the initial module.

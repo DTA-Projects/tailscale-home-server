@@ -135,7 +135,7 @@ Verify that the timer is enabled and has a next run, that its schedule is daily,
 
 ## Example archive
 
-See [Portable mod instances](portable-mod-instances.md) for the Windows folder tree, MO2 profile recovery and a second-PC restore test using this share.
+See [Portable mod instances](portable-mod-instances.md) for the Windows folder tree, Minecraft world archives, MO2 profile recovery and second-PC restore tests.
 
 ## Maintenance and rollback
 
