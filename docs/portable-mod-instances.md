@@ -4,9 +4,9 @@ description: Keep Minecraft Java and Fallout mod instances on local storage, arc
 
 # Portable mod instances
 
-**Minecraft Java · December 16, 2026.** The owner reports stable desktop play with Vanilla Plus in Prism Launcher. The Minecraft archive, second-PC restore and world synchronization still need testing.
+**Minecraft Java · December 16, 2026.** The owner reports stable desktop play with Vanilla Plus in Prism Launcher. The SMB comparison passed. Laptop restoration and world synchronization remain open.
 
-**Fallout iteration 1 complete · December 15, 2026.** The owner successfully launched Viva New Vegas (VNV) and The Best of Times (TTW) from separate portable Mod Organizer 2 (MO2) installations on one Windows desktop. Both use the same Steam installation of Fallout New Vegas. The SMB copy and a restore on another computer still need verification.
+**Fallout iteration 1 complete · December 15, 2026.** The owner successfully launched Viva New Vegas (VNV) and The Best of Times (TTW) from separate portable Mod Organizer 2 (MO2) installations on one Windows desktop. Both use the same Steam installation of Fallout New Vegas. Both archives passed the SMB comparison. A second-PC restore is pending.
 
 ## Folder layout
 
@@ -25,7 +25,7 @@ Modding/
 │               ├── shaderpacks/
 │               ├── saves/
 │               └── options.txt
-├── VNV/
+├── Viva New Vegas/
 │   ├── ModOrganizer.exe
 │   ├── ModOrganizer.ini
 │   ├── portable.txt
@@ -57,6 +57,60 @@ Modding/
     └── webcache/
 ```
 
+## Update the SMB archive with Robocopy
+
+**Verified on December 16, 2026.** The desktop owner updated all three folders over SMB. The first incremental transfer copied 184 files (126.25 MB) and skipped 20,181. A later update copied one 14.5 KB file. The owner also checked the corrected Explorer++ paths in the server copy of `ModOrganizer.ini`.
+
+After the owner removed six obsolete USVFS logs from the archive, the final read-only comparison included logs and took 72 seconds.
+
+| Final comparison | Result |
+| --- | ---: |
+| Directories scanned | 4,508 |
+| Files scanned and skipped | 20,365 |
+| Total size reported by Robocopy | 29.584 GB |
+| Files pending copy | 0 |
+| Mismatches, failures and extras | 0 each |
+
+This verifies agreement under Robocopy's file metadata checks. File hashes and a second-PC restore remain untested.
+
+### Preview on Windows
+
+Use PowerShell in the same Windows session that can open the private Storage share. Close both games, Prism and MO2. Confirm the desktop has the versions you want to keep. The update can overwrite server files, including newer saves. Preserve any unique server changes separately before continuing.
+
+For an existing archive, enter the same server name or Tailscale address used in File Explorer. Adjust the source drive and share path for your setup. Use one PowerShell window for all steps.
+
+```powershell
+$source = 'Z:\Modding'
+$server = Read-Host 'SMB server'
+$destination = "\\$server\Storage\Modding"
+Get-ChildItem -LiteralPath $destination -Directory | Select-Object Name
+robocopy $source $destination /E /XJ /L /NFL /NDL /R:1 /W:2
+```
+
+Check that the expected archive folders appear. Stop if the path fails or the preview unexpectedly proposes transferring the entire library. The `/L` switch only lists proposed changes. Remove `/NFL /NDL` to see names locally. Keep addresses and raw output private.
+
+### Copy and check
+
+Run the first line to update the archive. The second line repeats the read-only check.
+
+```powershell
+robocopy $source $destination /E /Z /XJ /R:2 /W:5 /MT:4 /NFL /NDL /XF *.log
+robocopy $source $destination /E /XJ /L /NFL /NDL /R:1 /W:2
+```
+
+The copy includes subdirectories, skips junctions, uses four threads and supports restarting interrupted transfers. It retries twice at five-second intervals. It preserves server-only files. A rename can leave the old name behind. Avoid `/MIR` and `/PURGE` here.
+
+Check both summaries for failures. In the second summary, look for zero pending copies in the **Files** row and zero mismatches. The copy skips `*.log` files while the full comparison includes them. Future log changes can therefore appear. Append `/XF *.log` to the preview and verification commands to compare only the files covered by the update.
+
+Inspect server-only entries before deciding whether to keep them. This read-only filter matches the English Robocopy marker without matching names such as `ExtraGoodies.esp`.
+
+```powershell
+robocopy $source $destination /E /XJ /L /FP /R:1 /W:2 |
+    Select-String '^\s*\*EXTRA\s'
+```
+
+Keep the local source and maintain [independent backups](module-07-backups.md). A repeated copy into the same folder does not preserve previous versions of overwritten files.
+
 ## Minecraft Java with Prism Launcher
 
 The desktop uses the regular Windows installation of Prism Launcher 12.0.0. In **Settings → General → Folders**, set **Instances** to the local `Modding/Minecraft/instances` directory. Select it as the primary location so new instances go there. Leave the shared [launcher data](https://prismlauncher.org/wiki/getting-started/data-location/) on each PC. Bedrock worlds are outside this setup.
@@ -85,8 +139,10 @@ Create shortcuts in the Start menu by opening `shell:programs` with **Win + R**.
 
 | Shortcut | Target relative to Modding | MO2 base directory relative to Modding |
 | --- | --- | --- |
-| MO2 - Viva New Vegas (VNV) | `VNV/ModOrganizer.exe` | `VNV/` |
+| MO2 - Viva New Vegas (VNV) | `Viva New Vegas/ModOrganizer.exe` | `Viva New Vegas/` |
 | MO2 - The Best of Times (TTW) | `The Best of Times/MO2/ModOrganizer.exe` | `The Best of Times/` |
+
+The original `VNV` folder was renamed to `Viva New Vegas` on both the desktop and the share. When moving this installation, check the shortcut target and working directory, MO2's base directory and the Explorer++ executable and working directory in `ModOrganizer.ini`. The archived INI contains local Windows paths. Adjust them on the restored PC.
 
 VNV uses the profile selector for standard and Extended play. TTW uses its own MO2 instance. Close the game and MO2 before switching instances. Keep saves separate and check the profile-specific save and INI settings before loading a character.
 

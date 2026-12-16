@@ -41,6 +41,10 @@ Leave the terminal open and browse to http://127.0.0.1:18384/ . Press Ctrl+C in 
 
 Connect Tailscale, wake the Windows host using UpSnap if necessary, then open Moonlight and select the paired desktop. Add new hosts using DESKTOP_TAILSCALE_IP, not SERVER_TAILSCALE_IP. The Sunshine management page is `https://localhost:47990/` on the Windows host itself. See [streaming setup and troubleshooting](../docs/module-04-remote-streaming.md).
 
+## Update the private mod library
+
+Use the [Robocopy preview, update and verification steps](../docs/portable-mod-instances.md#update-the-smb-archive-with-robocopy) from Windows with launchers and games closed. Check for newer server saves before copying. Review server-only files individually.
+
 ## Restore a deleted NAS file
 
 Open the read-only Recycle Bin share. Copy the desired file back into Storage, preferably under a new name if a file already exists. Do not move it: the recovery share denies deletion. This recovery workflow was tested.
