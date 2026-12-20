@@ -1,6 +1,6 @@
 # In progress / ideas
 
-Living project worklog and planning context. Last updated: 2026-12-16.
+Living project worklog and planning context. Last updated: 2026-12-20.
 
 This page records current priorities, open decisions and experiments. It is not an installation guide or proof that proposed features work. See the [roadmap](roadmap.md) for the verification baseline.
 
@@ -11,6 +11,20 @@ This page records current priorities, open decisions and experiments. It is not 
 - [ ] Test external exit-node access with a separate authorized account: internet access must work; server services, other tailnet devices and home LAN must remain inaccessible.
 - [ ] Complete the second RTC wake/power recovery experiment. Initial scheduled wake after shutdown succeeded in a user-reported test; actual AC-loss recovery is not yet established.
 - [ ] Validate power-loss shutdown, cancellation, restoration and service/client reconnection. Document only reproducible results.
+
+## Secondary compute host
+
+**Decision (2026-12-20).** Keep Debian 13 on bare metal. The always-on server retains storage, network access and the proposed wake portal. The second host will run dedicated game servers, media services, on-demand local AI and a trial of remote gaming. A single OS lets these workloads share CPU, memory and GPU capacity without assigning the discrete GPU to a single VM.
+
+**Reported setup.** Debian 13.7 is installed and the SSH service is active. The first desktop login is pending. No streaming session, guest access or hosted workload has been verified on this machine.
+
+### Implementation and tests
+
+- [ ] Connect from the desktop over the LAN. Verify the SSH host key against the local console and confirm the installed release and hardware. Test Tailscale access and firewall rules before restricting the original login path.
+- [ ] Establish idle resource usage and verify the graphics drivers and hardware video encoding. Evaluate Intel Quick Sync for Jellyfin and NVIDIA encoding for Sunshine.
+- [ ] Test one unprivileged gaming session with Steam, Proton and Sunshine. Connect from Moonlight over Tailscale. Check controls, audio and reconnection. Keep administration and private storage outside the gaming account's access.
+- [ ] Launch unmodified New Vegas first. Test **copies** of the [portable MO2 instances](../docs/portable-mod-instances.md) in order: Viva New Vegas Standard, Extended, then The Best of Times (TTW). Preserve the original installations and SMB archive. Check DLC availability, paths, xNVSE, patches, load order and save isolation. Start a fresh save per profile and reload after restarting the session. Record failures before deciding whether to rebuild.
+- [ ] Compare dedicated server performance alone and during streaming. Monitor server tick times, stream latency, GPU memory and dropped frames. Start with local AI stopped during streaming. Include active streams and AI jobs in idle shutdown checks before enabling automatic power management.
 
 ## Next development
 

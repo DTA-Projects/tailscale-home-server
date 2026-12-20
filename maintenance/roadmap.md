@@ -13,6 +13,7 @@ Status of the reference implementation with updates through December 16, 2026. T
 | Samba storage | Verified | Windows and Android access, cellular access and file transfers tested |
 | [Mod library SMB updates](../docs/portable-mod-instances.md#update-the-smb-archive-with-robocopy) | Verified | Incremental transfer and metadata comparison passed across 20,365 files. Hash verification and restore testing pending. |
 | [Minecraft Java with Prism](../docs/portable-mod-instances.md#minecraft-java-with-prism-launcher) | Desktop tested | Owner reports stable Vanilla Plus gameplay. Laptop restore and world sync pending. |
+| [Secondary compute host](in-progress.md#secondary-compute-host) | Setup reported | Bare-metal Debian 13.7 installed and SSH service active. Desktop login, workload hosting and remote gaming tests pending. |
 | [Fallout mod instances](../docs/portable-mod-instances.md) | Iteration 1 complete | Owner confirmed desktop launches for VNV and TTW with a shared game installation. Laptop restore pending. |
 | Recycle recovery share | Verified | Recovery by copying and read-only deletion protection tested |
 | NAS throughput | Verified | Observed approximately 6–7 MB/s on reference hardware |
