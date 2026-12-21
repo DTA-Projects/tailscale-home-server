@@ -132,3 +132,11 @@ See the [roadmap](maintenance/roadmap.md) for verified, configured and planned w
 The guide's step-by-step organization is inspired by [Viva New Vegas](https://vivanewvegas.moddinglinked.com/intro.html): explicit prerequisites, sequential instructions, optional modules and verification checkpoints. This project is independent and does not reproduce that guide's content or branding.
 
 Public examples use placeholders instead of real addresses, credentials and device identities. Never commit secrets or raw private server configuration.
+
+## License
+
+Original software, including scripts, configuration files and code examples, is licensed under [GNU GPLv3](https://github.com/DTA-Projects/tailscale-home-server/blob/main/LICENSE) (`GPL-3.0-only`).
+
+Original documentation, including this README, guides and diagrams, is licensed under [CC BY-SA 4.0](https://github.com/DTA-Projects/tailscale-home-server/blob/main/LICENSE-DOCS). Credit [DTA-Projects](https://github.com/DTA-Projects/tailscale-home-server), link to the license, indicate changes and share adaptations under the same or a compatible license.
+
+Third-party materials retain their own terms. Earlier versions distributed under the [MIT license](https://github.com/DTA-Projects/tailscale-home-server/blob/3582de8b7243fdc749de0deaa7ba82aec6ff7da1/LICENSE) retain those terms.

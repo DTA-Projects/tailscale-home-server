@@ -6,6 +6,7 @@ repo_name: DTA-Projects/tailscale-home-server
 docs_dir: .pages-source
 site_dir: site
 use_directory_urls: true
+copyright: 'Documentation © DTA-Projects · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'
 theme:
   name: material
   custom_dir: website/overrides
