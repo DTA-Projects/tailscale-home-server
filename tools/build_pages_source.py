@@ -15,7 +15,7 @@ PAGES = [
     "docs/module-06-power-management.md", "docs/module-01-syncthing.md",
     "docs/module-02-nas-storage.md", "docs/module-07-backups.md",
     "docs/module-08-verification.md", "docs/module-04-remote-streaming.md",
-    "docs/portable-mod-instances.md",
+    "docs/portable-mod-instances.md", "docs/portable-mod-restoration.md",
     "clients/windows.md", "clients/android.md",
     "maintenance/quick-reference.md", "maintenance/routine-maintenance.md",
     "maintenance/command-reference.md",

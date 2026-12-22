@@ -93,7 +93,8 @@ After Base Finish, install only the services you need. The [module catalog](docs
 | --- | --- |
 | [Syncthing](docs/module-01-syncthing.md) | File synchronization |
 | [Samba NAS](docs/module-02-nas-storage.md) | On-demand network storage |
-| [Portable mod instances](docs/portable-mod-instances.md) | Minecraft Java (Prism), VNV and TTW (MO2) with private Samba archives |
+| [Portable mod instances](docs/portable-mod-instances.md) | Minecraft Java (Prism), VNV, TTW and The Midnight Ride (MO2) with private Samba archives |
+| [Restore portable mod instances](docs/portable-mod-restoration.md) | Restore Minecraft worlds with Prism Launcher or Fallout profiles with MO2 |
 | [UpSnap](docs/module-03-wake-on-lan.md) | Remote Wake-on-LAN |
 | [Sunshine and Moonlight](docs/module-04-remote-streaming.md) | Remote streaming |
 | [Tailscale exit node](docs/module-05-exit-node.md) | Internet routing |

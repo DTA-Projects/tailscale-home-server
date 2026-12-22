@@ -4,6 +4,10 @@ description: Keep Minecraft Java and Fallout mod instances on local storage, arc
 
 # Portable mod instances
 
+**Moving to a new PC?** Follow [Restore portable mod instances](portable-mod-restoration.md) for Minecraft Java or Fallout, from launcher setup through the first save and reload.
+
+**Fallout 4 · The Midnight Ride (TMR).** Added alongside Viva New Vegas. Both use the Wabbajack layout with `ModOrganizer.exe` at the top of the list folder. [TMR](https://themidnightride.moddinglinked.com/wabbajack.html) launches Fallout 4 through **F4SE**. [VNV](https://vivanewvegas.moddinglinked.com/wabbajack.html) launches **New Vegas**. The folders below use example names for TMR.
+
 **Minecraft Java · December 16, 2026.** The owner reports stable desktop play with Vanilla Plus in Prism Launcher. The SMB comparison passed. Laptop restoration and world synchronization remain open.
 
 **Fallout iteration 1 complete · December 15, 2026.** The owner successfully launched Viva New Vegas (VNV) and The Best of Times (TTW) from separate portable Mod Organizer 2 (MO2) installations on one Windows desktop. Both use the same Steam installation of Fallout New Vegas. Both archives passed the SMB comparison. A second-PC restore is pending.
@@ -42,6 +46,14 @@ Modding/
 │   │   ├── Viva New Vegas/
 │   │   └── Viva New Vegas Extended/
 │   └── webcache/
+├── The Midnight Ride/
+│   ├── ModOrganizer.exe
+│   ├── ModOrganizer.ini
+│   ├── Files Requiring Manual Install/
+│   ├── downloads/
+│   ├── mods/
+│   ├── overwrite/
+│   └── profiles/
 └── The Best of Times/
     ├── MO2/
     │   ├── ModOrganizer.exe
@@ -125,6 +137,8 @@ Keep the local source and maintain [independent backups](module-07-backups.md). 
 
 ## Minecraft Java with Prism Launcher
 
+For a new PC, follow the [Minecraft restoration steps](portable-mod-restoration.md#minecraft-java-with-prism-launcher).
+
 The desktop uses the regular Windows installation of Prism Launcher 12.0.0. In **Settings → General → Folders**, set **Instances** to the local `Modding/Minecraft/instances` directory. Select it as the primary location so new instances go there. Leave the shared [launcher data](https://prismlauncher.org/wiki/getting-started/data-location/) on each PC. Bedrock worlds are outside this setup.
 
 | Vanilla Plus setting | Desktop configuration |
@@ -168,6 +182,7 @@ Create shortcuts in the Start menu by opening `shell:programs` with **Win + R**.
 
 | Shortcut | Target relative to Modding | MO2 base directory relative to Modding |
 | --- | --- | --- |
+| MO2 - The Midnight Ride (TMR) | `The Midnight Ride/ModOrganizer.exe` | `The Midnight Ride/` |
 | MO2 - Viva New Vegas (VNV) | `Viva New Vegas/ModOrganizer.exe` | `Viva New Vegas/` |
 | MO2 - The Best of Times (TTW) | `The Best of Times/MO2/ModOrganizer.exe` | `The Best of Times/` |
 
@@ -175,7 +190,7 @@ The original `VNV` folder was renamed to `Viva New Vegas` on both the desktop an
 
 VNV uses the profile selector for standard and Extended play. TTW uses its own MO2 instance. Close the game and MO2 before switching instances. Keep saves separate and check the profile-specific save and INI settings before loading a character.
 
-The Steam game directory sits outside this tree. Both lists use xNVSE and the 4GB patch. The TTW manual installation folder was copied from VNV for reference. Compare the xNVSE version and configuration with the working game before deploying those files elsewhere. Avoid overwriting shared game files when switching lists. Keep [VNV's fixed masters and any patched BSAs](https://vivanewvegas.moddinglinked.com/utilities.html) inside its own mods folder. The patcher folder alone does not establish where its output went.
+The Steam game directory sits outside this tree. VNV and TTW use xNVSE and the 4GB patch. The TTW manual installation folder was copied from VNV for reference. Compare the xNVSE version and configuration with the working game before deploying those files elsewhere. Avoid overwriting shared game files when switching lists. Keep [VNV's fixed masters and any patched BSAs](https://vivanewvegas.moddinglinked.com/utilities.html) inside its own mods folder. The patcher folder alone does not establish where its output went.
 
 ## Recover an MO2 profile
 
@@ -191,7 +206,7 @@ If the result is wrong, close MO2 and restore the profile copy made in step 1. N
 
 1. On Windows, close MO2 and the game. Check the size of the local folder in Properties. On the Debian server, run `df -h /srv/storage` over SSH and check the available space. Allow room for other services.
 2. Copy the complete folder to `Storage/Modding/` over SMB. Keep the working local copy. If an archive already exists, use a new dated destination to avoid merging versions. Compare file counts and total bytes after transfer.
-3. On a second Windows PC with a compatible game installed in a [local Steam library](#create-a-steam-library-for-modded-games), copy the archive to a fresh local directory. Follow the [TTW prerequisites](https://thebestoftimes.moddinglinked.com/essentials.html) or [VNV guide](https://vivanewvegas.moddinglinked.com/) for the selected setup. Check **Settings → Paths** for stale base and managed game paths, then check external tools.
-4. Test the utilities and start a new game for each profile. Save and reload a disposable character, then switch instances and repeat. If the test fails, keep the original desktop and archive intact while troubleshooting the new copy.
+3. On a second Windows PC, follow the [portable MO2 restoration guide](portable-mod-restoration.md) for VNV, TTW or TMR.
+4. Check the utilities for the selected list and start a new game for each profile. Save and reload a disposable character, then switch instances and repeat. If the test fails, keep the original desktop and archive intact while troubleshooting the new copy.
 
 Keep archives private. Exclude game binaries, mod packages, credentials and saves from Git. Include the library in [independent backup planning](module-07-backups.md).
