@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Base finish](08-base-finish.md)
 
-Complete the base installation first. These extensions are independent unless a dependency is explicitly listed. They can be installed later, and you do not need to follow the numerical filenames in order.
+Once the base checks pass, pick the service you need. The numbers in the filenames are for reference. You can install Samba without Syncthing, for example.
 
 | Module | What it adds | Additional prerequisites |
 | --- | --- | --- |

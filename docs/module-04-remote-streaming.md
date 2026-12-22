@@ -4,7 +4,7 @@
 
 ## Overview
 
-This module lets you wake a Windows gaming or workstation PC remotely and stream its desktop or games to another device. The Debian server sends the wake packet through UpSnap; it does not encode or relay the video stream. Sunshine runs on the Windows host, Moonlight runs on the viewing device, and Tailscale connects them.
+Run Sunshine on the Windows PC that plays the game and Moonlight on the device you’ll use to play it. The video stream travels between those two devices over Tailscale. If the PC is asleep, the Debian server can wake it through UpSnap.
 
 ```mermaid
 flowchart LR

@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Previous: SSH and SFTP](07-remote-access.md) · [Next: choose your modules](09-module-catalog.md)
 
-Congratulations: once the checks below pass, your Tailscale-based Debian home server is ready for private remote administration. You do not need Syncthing, Samba, UpSnap, an exit node or streaming software to finish it.
+Before you disconnect the keyboard and display, check that you can open a new SSH session from another device. Repeat that test after rebooting. An existing session can stay open even when a new connection would fail.
 
 ## What the base contains
 
@@ -43,4 +43,4 @@ For an always-on laptop, confirm it will not suspend unexpectedly; see [power ma
 
 ## Where to go next
 
-You can stop here, use the server for SSH/SFTP, or select any compatible module from the [module catalog](09-module-catalog.md). Each module has its own prerequisites, configuration and verification. Install only what you need. After adding modules, use the [optional-service verification guide](module-08-verification.md).
+If SSH and SFTP cover what you need, you're done. Otherwise, choose a service from the [module catalog](09-module-catalog.md) and [test it](module-08-verification.md) before installing another.

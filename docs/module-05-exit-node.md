@@ -6,7 +6,7 @@ description: "Configure a Debian home server as a Tailscale exit node and verify
 
 [Home](../README.md) · [Module catalog](09-module-catalog.md)
 
-An exit node routes a client's internet traffic through the Debian server. It is not required for SSH, Syncthing, NAS, UpSnap or Moonlight. Complete the [base finish](08-base-finish.md) first.
+Set up an exit node if you want websites to see your home internet connection while you travel. You can already use SSH, Syncthing, Samba, UpSnap and Moonlight over Tailscale without this step. Finish the [base checks](08-base-finish.md) first.
 
 ## Enable forwarding
 

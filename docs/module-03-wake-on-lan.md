@@ -6,7 +6,7 @@ description: "Set up UpSnap on your Debian home server to wake a compatible comp
 
 [Home](../README.md) · [Remote access](07-remote-access.md)
 
-UpSnap provides a browser-based way to send a Wake-on-LAN packet from the always-on server to a sleeping or powered-off computer on the local network. It is not a remote desktop server.
+When you’re away from home, open UpSnap over Tailscale and choose the computer you want to wake. The Debian server sends the wake packet on your home network. Once the computer starts, use a separate app to connect to it.
 
 ## Prepare the target computer
 

@@ -1,50 +1,28 @@
 # Tailscale-Based Home Server
 
-**[Read the documentation website →](https://dta-projects.github.io/tailscale-home-server/)**
+I built this server on a spare laptop so I could reach my files and wake my desktop while away from home. The laptop runs Debian and stays on. My other devices connect through Tailscale, so the router doesn't need to forward any ports.
 
-**Build a private, modular home server with Debian and Tailscale — without exposing application services to the public internet or configuring router port forwarding.**
-
-A beginner-friendly, step-by-step guide to turning spare hardware into a remotely accessible home server. Start with [Debian and Tailscale](#base-installation), then add [Syncthing file synchronization](docs/module-01-syncthing.md), [Samba NAS storage](docs/module-02-nas-storage.md), [Wake-on-LAN with UpSnap](docs/module-03-wake-on-lan.md), or a [Tailscale exit node](docs/module-05-exit-node.md) as needed.
-
-The goal is to make a fresh installation or future hardware replacement possible without relying on undocumented configuration changes.
-
-> **Documentation baseline:** The core installation and maintenance guides are available. The reference server has passed core functional and disk tests; a full clean-install reproduction, independent backups and several isolation and power tests remain outstanding.
-
-**[Everyday commands and service access](maintenance/quick-reference.md)** · **[Hardware migration](maintenance/hardware-migration.md)** · **[Troubleshooting](maintenance/troubleshooting.md)**
-
-**[In progress / ideas — living project worklog](maintenance/in-progress.md)**
-
-## Why a Tailscale-based home server?
-
-Tailscale is the networking foundation of this guide, not an optional add-on. It connects the server and authorized personal devices through a private, encrypted WireGuard-based network (tailnet), even when they are on different internet connections. No public IP address or inbound router port forwarding is required for the documented setup.
-
-- **Private access:** reach server services through the tailnet, at home or away.
-- **Layered security:** combine Tailscale access policies with a Debian host firewall and individual service authentication.
-- **Modular by design:** complete the base once, then choose independent service modules.
-- **Reuse existing hardware:** start with a spare PC, laptop or mini PC rather than buying dedicated server hardware.
-
-The guide assumes an owner-managed tailnet and requires a Tailscale account and compatible clients. It is not a public web-hosting guide or a fully self-hosted replacement for Tailscale's coordination service. External sharing is deliberately excluded from the recommended policy until isolation is verified. This is an independent community project, not affiliated with or endorsed by Tailscale.
+[Read the guide](https://dta-projects.github.io/tailscale-home-server/) · [Everyday commands](maintenance/quick-reference.md) · [Troubleshooting](maintenance/troubleshooting.md) · [Work in progress](maintenance/in-progress.md)
 
 ## Start here
 
-Follow the base installation in order until Base Finish. Then stop or select only the optional modules you want. No application service is required to finish the base. Commands identify the device on which they should run. Replace uppercase placeholders before use. GitHub callouts highlight important settings and destructive operations.
+If you're starting from scratch, begin with [hardware preparation](docs/01-hardware.md). You'll need wired Ethernet, a keyboard and display for local access, a USB drive and a Tailscale account. The Rufus walkthrough uses a Windows PC.
 
-You will need a spare server, a Windows preparation computer (for the Rufus walkthrough), a USB drive, wired networking, local console access and a separate copy of any existing important data. Start with [hardware preparation](docs/01-hardware.md), then follow the [Debian and Rufus walkthrough](docs/02-debian-installation.md).
+**Back up the USB drive and the server disk before you start.** Writing the installer erases the USB drive. The guided installation can erase the server disk.
+
+Follow the [base installation](#base-installation) in order. Once you can sign in over Tailscale after a reboot, you can administer the server and transfer files over SFTP. Stop there if that's all you need.
+
+## Why a Tailscale-based home server?
+
+Tailscale connects your devices on a private network called a tailnet. This guide assumes you manage that network and can install Tailscale on each client. It uses Tailscale's coordination service. External sharing still needs isolation testing, so keep access limited to your own devices.
 
 ## What you can build
 
-- Private remote connectivity and administration with Tailscale and Tailscale SSH.
-- Remote internet routing using a Tailscale exit node.
-- Wake-on-LAN using UpSnap.
-- Optional remote desktop and game streaming with Sunshine and Moonlight over Tailscale.
-- Centralized file synchronization with Syncthing.
-- On-demand network storage using Samba, with a protected read-only recovery share.
-- Alternative file transfers using SFTP.
-- Automatic security updates, disk monitoring and hardware-appropriate power management.
+Choose [Syncthing](docs/module-01-syncthing.md) if you want local copies of your files on several devices. Choose [Samba](docs/module-02-nas-storage.md) if you'd prefer to browse files on the server without downloading the entire folder. You can run both.
+
+For remote gaming, [UpSnap](docs/module-03-wake-on-lan.md) wakes the desktop and [Sunshine and Moonlight](docs/module-04-remote-streaming.md) handle streaming. The desktop runs the game. The laptop can stay on while the desktop sleeps.
 
 ## Architecture
-
-The base is a Debian server connected to your private Tailscale network. The modules below extend it independently; Sunshine runs on a separate Windows host, not on Debian.
 
 ```mermaid
 flowchart TB
@@ -59,7 +37,7 @@ flowchart TB
     T <-->|Moonlight stream| G
 ```
 
-The optional storage modules create these directories:
+If you install both storage modules, each keeps its own data and recovery folders.
 
 | Directory | Purpose |
 | --- | --- |
@@ -72,7 +50,7 @@ The reference implementation uses a repurposed single-core laptop with approxima
 
 ## Base installation
 
-Complete these steps in order to build a minimal, privately administered Debian server.
+Replace uppercase placeholders with your own values. Check which device each command runs on.
 
 | Step | Topic |
 | --- | --- |
@@ -123,11 +101,13 @@ Other platforms have not been independently tested.
 
 ## Security and recovery
 
-No router port forwarding is required for the documented file-sharing design. Network access is restricted using Tailscale policy, a host firewall and service authentication. External-user isolation still requires independent testing; do not grant external access on the assumption that isolation has been proven.
+Tailscale policy controls which devices can connect. The Debian firewall and each service’s own login settings also apply. Test access from a second device before relying on it away from home.
 
 Syncthing versions and Samba recycled files reside on the same physical disk as the active data. They are **not independent backups**. Samba recycling does not protect against every overwrite or deletion through other protocols. Independent backups are planned; retain another copy of important files.
 
 ## Project status
+
+The original machine passed the core service and disk checks. A full reinstall from a blank disk, independent backups and some isolation and power tests remain open. This project is independent of Tailscale.
 
 See the [roadmap](maintenance/roadmap.md) for verified, configured and planned work, and the [documentation standards](CONTRIBUTING.md) for privacy and reproducibility requirements.
 

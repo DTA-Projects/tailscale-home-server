@@ -6,7 +6,7 @@ description: "Set up a Samba NAS on Debian, access it over Tailscale, and verify
 
 [Home](../README.md) · [Quick reference](../maintenance/quick-reference.md)
 
-The NAS provides on-demand access rather than synchronization. This guide assumes Tailscale, its owner access policy and the custom firewall are already configured. The reference uses Samba 4.22.11. Do not expose SMB to the public internet.
+Use Samba to browse files on the server without keeping a copy of the whole share on each device. Finish the Tailscale owner policy and firewall steps first. The server used here runs Samba 4.22.11. Keep SMB off the public internet.
 
 ## Install and prepare
 

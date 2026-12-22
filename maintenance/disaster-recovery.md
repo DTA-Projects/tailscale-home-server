@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Migration](hardware-migration.md)
 
-The reference has no independent automated backups yet. Recovery may be impossible if the only disk fails. This is a planning guide, not a guarantee of recovery.
+If the server disk fails, the files you can recover depend on what you saved elsewhere. This server still has no independent automated backup. Start by identifying which copies survived.
 
 ## Accidental deletion or overwrite
 

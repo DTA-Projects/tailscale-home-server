@@ -2,11 +2,14 @@
 
 [Home](../README.md) · [Previous: Hardware](01-hardware.md)
 
-This chapter describes a recommended fresh installation matching the observed reference system. The original installer choices were not recorded in full; this procedure has not yet been independently tested from a blank disk.
+These steps reconstruct the Debian setup from the running server. Some original installer choices weren't recorded, and the full procedure still needs a test on a blank disk.
 
 ## Before starting
 
-You need a Windows computer to prepare the installer, an internet connection, a spare USB flash drive (8 GB or larger is a convenient choice), and the target server with a keyboard, display and Ethernet connection. Back up both the flash drive and the server disk before proceeding. The USB creation and Debian installation are separate destructive operations.
+Have a Windows PC, an internet connection and a spare USB drive ready. An 8 GB drive is a convenient size. Connect a keyboard, display and Ethernet cable to the server.
+
+> [!WARNING]
+> Back up both drives now. Rufus erases the USB drive when it writes the installer. Debian can erase the server disk later during partitioning.
 
 ### Downloads
 

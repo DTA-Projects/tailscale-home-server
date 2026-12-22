@@ -2,9 +2,7 @@
 
 [Home](../README.md) · [Next: Debian installation](02-debian-installation.md)
 
-## Goal
-
-Choose a machine that can run Debian continuously, connect it to the network and prepare it for installation. You do not need the same hardware as the reference server.
+Start with a computer you can leave running. Check that it boots reliably, has a working Ethernet port and has room for the files you plan to keep. The laptop below is an example of what worked here.
 
 ## Reference implementation
 

@@ -6,7 +6,7 @@ description: "Set up Syncthing on a Debian home server over Tailscale and verify
 
 [Home](../README.md) · [Remote access](07-remote-access.md)
 
-Syncthing keeps everyday files available locally on each device. The server is the central hub; clients need only pair with the server, not with one another. Large files that should remain on the server belong in the separate Samba share.
+Use Syncthing for files you want to open even when you’re offline. Pair each device with the server. The server keeps a copy and passes changes to your other devices when they reconnect. For large files you only need occasionally, see [Samba](module-02-nas-storage.md).
 
 ## Prepare the server
 

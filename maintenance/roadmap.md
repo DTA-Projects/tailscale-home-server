@@ -1,6 +1,6 @@
 # Roadmap and verification status
 
-Status of the reference implementation with updates through December 16, 2026. This records observed results, not a guarantee that a fresh installation has been independently reproduced.
+These results cover the original server through December 16, 2026. A complete reinstall from a blank disk still needs testing.
 
 | Component | Status | Notes |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 [Home](../README.md)
 
-**Not implemented or tested on the reference system.** Do not treat this chapter as a completed backup installation.
+**Planned.** The server still needs an independent backup and a successful test restore. Keep a separate copy of important files while this work is pending.
 
 Syncthing history and Samba recycling live on the same disk as the originals. They cannot protect against disk failure, theft or destructive administrative changes. Until an independent backup exists, retain the original copy of important files elsewhere.
 

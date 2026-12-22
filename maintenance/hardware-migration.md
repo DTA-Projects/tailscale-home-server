@@ -2,7 +2,7 @@
 
 [Home](../README.md)
 
-This is a proposed migration runbook, not a tested end-to-end migration. Preserve the old server until the replacement is verified. A public configuration guide is not a backup of private state.
+Keep the old server intact until you’ve verified the replacement. This migration plan still needs an end-to-end test. The public examples won’t restore your private settings or data.
 
 ## Before replacing hardware
 

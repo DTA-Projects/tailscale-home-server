@@ -1,8 +1,8 @@
 # In progress / ideas
 
-Living project worklog and planning context. Last updated: 2026-12-20.
+Last updated December 20, 2026.
 
-This page records current priorities, open decisions and experiments. It is not an installation guide or proof that proposed features work. See the [roadmap](roadmap.md) for the verification baseline.
+Use this page to track unfinished work. For features already tested on the server, check the [roadmap](roadmap.md).
 
 ## Active verification
 

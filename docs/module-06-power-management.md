@@ -2,7 +2,7 @@
 
 [Home](../README.md)
 
-This chapter contains hardware-dependent settings. The reference is a laptop with a battery and an AC adapter exposed through Linux sysfs. A desktop without battery power requires an appropriate UPS and monitoring solution instead.
+Check how your machine reports a power loss before copying these settings. The laptop used here exposes its battery and AC adapter through Linux sysfs. A desktop needs a UPS and compatible monitoring software for the same protection.
 
 ## Keep a dedicated server awake
 
