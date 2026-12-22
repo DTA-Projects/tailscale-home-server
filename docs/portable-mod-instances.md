@@ -145,6 +145,23 @@ The desktop uses the regular Windows installation of Prism Launcher 12.0.0. In *
 
 An archive captures worlds at copy time. Keep one active copy per world until save synchronization and conflict recovery have been tested. Keep world data private and include it in [independent backups](module-07-backups.md).
 
+## Create a Steam library for modded games
+
+On each Windows PC, install the base game in a local Steam library outside protected folders such as `Program Files (x86)`. Windows permissions there can prevent modding tools from writing to the game directory. Keep the library separate from the portable `Modding` folder you copy to SMB.
+
+If you already have a suitable library, select it when installing the game and skip the setup below.
+
+1. Right-click Steam in the system tray and select **Exit**. Check Task Manager to confirm Steam has closed.
+2. Download `steam_library_setup_tool-3.2.exe` from [LostDragonist’s Steam Library Setup Tool releases](https://github.com/LostDragonist/steam-library-setup-tool/releases).
+3. Run the tool and select **Add Row**.
+4. In **Path**, enter a local folder such as `C:\Games\Steam`.
+5. Select **Accept**. If asked to create the folder, choose **Yes**.
+6. Select **OK** to close the tool.
+
+Reopen Steam and choose the new library under **Install to** when installing the game. If the library is missing, restart Windows and check again.
+
+Adapted from [ModdingLinked’s A Dragonborn’s Fate setup guide](https://dragonbornsfate.moddinglinked.com/setup.html).
+
 ## Fallout launches from Windows
 
 Create shortcuts in the Start menu by opening `shell:programs` with **Win + R**. Point each shortcut to the local executable below. The shortcuts also worked in PowerToys search.
@@ -174,7 +191,7 @@ If the result is wrong, close MO2 and restore the profile copy made in step 1. N
 
 1. On Windows, close MO2 and the game. Check the size of the local folder in Properties. On the Debian server, run `df -h /srv/storage` over SSH and check the available space. Allow room for other services.
 2. Copy the complete folder to `Storage/Modding/` over SMB. Keep the working local copy. If an archive already exists, use a new dated destination to avoid merging versions. Compare file counts and total bytes after transfer.
-3. On a second Windows PC with its own compatible game installation, copy the archive to a fresh local directory. Follow the [TTW prerequisites](https://thebestoftimes.moddinglinked.com/essentials.html) or [VNV guide](https://vivanewvegas.moddinglinked.com/) for the selected setup. Check **Settings → Paths** for stale base and managed game paths, then check external tools.
+3. On a second Windows PC with a compatible game installed in a [local Steam library](#create-a-steam-library-for-modded-games), copy the archive to a fresh local directory. Follow the [TTW prerequisites](https://thebestoftimes.moddinglinked.com/essentials.html) or [VNV guide](https://vivanewvegas.moddinglinked.com/) for the selected setup. Check **Settings → Paths** for stale base and managed game paths, then check external tools.
 4. Test the utilities and start a new game for each profile. Save and reload a disposable character, then switch instances and repeat. If the test fails, keep the original desktop and archive intact while troubleshooting the new copy.
 
 Keep archives private. Exclude game binaries, mod packages, credentials and saves from Git. Include the library in [independent backup planning](module-07-backups.md).
