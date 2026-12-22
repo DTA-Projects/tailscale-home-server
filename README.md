@@ -90,6 +90,8 @@ Other platforms have not been independently tested.
 
 ## Maintenance and recovery
 
+Before changing a working server, use the [development principles and runbook template](maintenance/development.md). The worked example covers adding a Samba share, checking access and recovering if the change fails.
+
 - [Quick reference](maintenance/quick-reference.md)
 - [Maintenance commands and portable mod backups](maintenance/command-reference.md)
 - [Routine maintenance](maintenance/routine-maintenance.md)

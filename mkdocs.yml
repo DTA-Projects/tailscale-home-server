@@ -81,6 +81,7 @@ nav:
   - Maintenance:
       - Quick reference: maintenance/quick-reference.md
       - Command reference: maintenance/command-reference.md
+      - Development principles and runbooks: maintenance/development.md
       - Routine maintenance: maintenance/routine-maintenance.md
       - Troubleshooting: maintenance/troubleshooting.md
       - Hardware migration: maintenance/hardware-migration.md

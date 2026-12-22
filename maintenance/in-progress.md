@@ -1,8 +1,17 @@
 # In progress / ideas
 
-Last updated December 20, 2026.
+Last updated December 22, 2026.
 
 Use this page to track unfinished work. For features already tested on the server, check the [roadmap](roadmap.md).
+
+## Next build session
+
+Use the [development workflow and runbook](development.md) for each stage. These steps are planned.
+
+1. **Audit the original Toshiba first.** Compare the base guide and installed modules with the running system in one read-only pass. Check access, firewall, storage, permissions, services and timers. Keep raw output private. For each difference, record the expected state, observed behavior and whether the guide or host needs attention. Make corrections separately and retest before reusing the baseline.
+2. **Bring up the compute host.** Verify desktop SSH access and hardware, then apply the common base in batches. Confirm a new Tailscale login and reboot persistence before relying on remote access.
+3. **Test storage before media.** Add a separate Samba share on the compute host for media. Leave the Toshiba archive in place. Verify a client transfer and reconnect after reboot before adding Jellyfin. Schedule dedicated game servers and local AI separately.
+4. **Prepare for replacement.** Rehearse the verified steps on clean hardware before automating them. Keep host-specific settings separate and test a restore before retiring the original laptop.
 
 ## Active verification
 
@@ -17,6 +26,8 @@ Use this page to track unfinished work. For features already tested on the serve
 **Decision (2026-12-20).** Keep Debian 13 on bare metal. The always-on server retains storage, network access and the proposed wake portal. The second host will run dedicated game servers, media services, on-demand local AI and a trial of remote gaming. A single OS lets these workloads share CPU, memory and GPU capacity without assigning the discrete GPU to a single VM.
 
 **Reported setup.** Debian 13.7 is installed and the SSH service is active. The first desktop login is pending. No streaming session, guest access or hosted workload has been verified on this machine.
+
+**Storage plan (2026-12-22).** The original host keeps its existing shares. The compute host will also provide media storage. Confirm its disk layout and available capacity before choosing the share path.
 
 ### Implementation and tests
 

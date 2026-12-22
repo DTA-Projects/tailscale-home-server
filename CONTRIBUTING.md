@@ -1,5 +1,7 @@
 # Documentation standards
 
+Start with the [development workflow](maintenance/development.md) when planning a change. Use the [runbook template](maintenance/development.md#copy-this-runbook) to capture the checks, rollback and remaining work.
+
 ## Audience and reproducibility
 
 Assume a reader has never administered a Linux server. Every installation chapter must state prerequisites, which device and shell to use, what each command does, how to substitute local values, expected results, verification, and rollback. Use explicit stop points before destructive or remote-access-sensitive changes. Do not assume the reference hardware, disk names, interface names or account names are universal.
