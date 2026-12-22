@@ -6,7 +6,7 @@ description: Keep Minecraft Java and Fallout mod instances on local storage, arc
 
 **Moving to a new PC?** Follow [Restore portable mod instances](portable-mod-restoration.md) for Minecraft Java or Fallout, from launcher setup through the first save and reload.
 
-**Fallout 4 · The Midnight Ride (TMR).** Added alongside Viva New Vegas. Both use the Wabbajack layout with `ModOrganizer.exe` at the top of the list folder. [TMR](https://themidnightride.moddinglinked.com/wabbajack.html) launches Fallout 4 through **F4SE**. [VNV](https://vivanewvegas.moddinglinked.com/wabbajack.html) launches **New Vegas**. The folders below use example names for TMR.
+**Fallout 4 · The Midnight Ride (TMR).** Added alongside Viva New Vegas. Both use the Wabbajack layout with `ModOrganizer.exe` at the top of the list folder. [TMR](https://themidnightride.moddinglinked.com/wabbajack.html) launches Fallout 4 through **F4SE**. [VNV](https://vivanewvegas.moddinglinked.com/wabbajack.html) launches **New Vegas**. The owner completed TMR desktop gameplay testing after updating Garden of Eden Papyrus Script Extender from 23.7 to 23.9 to resolve a startup-time fatal error. The folders below use example names for TMR.
 
 **Minecraft Java · December 16, 2026.** The owner reports stable desktop play with Vanilla Plus in Prism Launcher. The SMB comparison passed. Laptop restoration and world synchronization remain open.
 
@@ -54,20 +54,24 @@ Modding/
 │   ├── mods/
 │   ├── overwrite/
 │   └── profiles/
-└── The Best of Times/
-    ├── MO2/
-    │   ├── ModOrganizer.exe
-    │   └── ModOrganizer.ini
-    ├── __Files Requiring Manual Install/
-    │   ├── Data/NVSE/nvse_config.ini
-    │   ├── FNVpatch.exe
-    │   └── nvse_loader.exe
-    ├── downloads/
-    ├── mods/
-    ├── overwrite/
-    ├── profiles/
-    └── webcache/
+├── The Best of Times/
+│   ├── MO2/
+│   │   ├── ModOrganizer.exe
+│   │   └── ModOrganizer.ini
+│   ├── __Files Requiring Manual Install/
+│   │   ├── Data/NVSE/nvse_config.ini
+│   │   ├── FNVpatch.exe
+│   │   └── nvse_loader.exe
+│   ├── downloads/
+│   ├── mods/
+│   ├── overwrite/
+│   ├── profiles/
+│   └── webcache/
+└── Wabbajack/
+    └── VERSION/  (version-specific installer files)
 ```
+
+Wabbajack is a shared installation tool alongside the four playable instances. Its version-specific folders were present in the December 22 comparison. Keep it in the private archive if useful for future reinstalls; the directory listing alone does not establish that all its machine-specific state is portable. Sign in locally after restoring any launcher that needs authentication.
 
 ## Update the SMB archive with Robocopy
 
@@ -80,6 +84,27 @@ robocopy "Z:\Modding" "\\ServerIP\Storage\Modding" /E /Z /XJ /R:2 /W:5 /XF *.log
 ```
 
 This updates the entire local mod library on the share, skips unchanged files and leaves server-only entries in place. Files outside the source folder need separate recovery steps. Use the four-thread procedure below as an alternative. Run only one copy at a time.
+
+### Second archive update (December 22, 2026)
+
+After testing Fallout 4 with The Midnight Ride, the owner ran the single-threaded Robocopy command above against the entire library. The follow-up output lists Wabbajack alongside the game directories.
+
+| Result | Initial update | Follow-up comparison |
+| --- | ---: | ---: |
+| Directories scanned | 5,216 | 5,216 |
+| Files scanned | 27,269 | 27,271 |
+| Files in Copied column | 7,018 | 3 |
+| Files skipped | 20,251 | 27,268 |
+| Total size (Robocopy's units) | 43.891 GB | 43.891 GB |
+| Data in Copied column | 14.412 GB | 16.5 KB |
+| Mismatches | 0 | 0 |
+| Failures | 0 | 0 |
+| Server-only files / directories | 22 / 1 | 22 / 1 |
+| Runtime | 3 h 7 min 5 s | 2 min 36 s |
+
+The initial transfer averaged 1,406,410 bytes/s (about 11.25 Mbps). Most existing data was skipped. During troubleshooting, Tailscale reported a direct connection and the server showed sustained I/O wait with frequent disk flushes. Small-file writes to the mechanical HDD were the leading suspected bottleneck; the network was not independently benchmarked.
+
+The initial update completed without errors. The follow-up still reported three files in the Copied column. With `/L` these are proposed copies, not completed transfers. Inspect the filenames and repeat the update and comparison with launchers closed if needed. The 22 extra files (17.15 MB) and one extra directory were intentionally left untouched pending review. No hash comparison or second-PC restore has been completed.
 
 ### Previous archive test
 

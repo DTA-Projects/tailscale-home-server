@@ -8,7 +8,7 @@ Run server commands in a Debian terminal or SSH session. Use PowerShell on Windo
 
 Use this one-way update when adding a modlist or changing an existing portable installation. Close games, MO2, Prism and Wabbajack. Check the [private SMB share](../docs/module-02-nas-storage.md) in Explorer and confirm that the local saves and profiles are the versions you want to keep. A copy can overwrite newer server files.
 
-Replace `ServerIP` with the server's Tailscale IP or hostname. Adjust `Z:\Modding` and the share name if needed. Everything under the source is in scope, including downloads and saves. Check for credentials or unrelated files first. Files outside the folder, such as manually installed game files, need separate recovery steps.
+Replace `ServerIP` with the server's Tailscale IP or hostname. Adjust `Z:\Modding` and the share name if needed. Everything under the source is in scope, including downloads, saves and any Wabbajack installer folder. Check for credentials or unrelated files first. Files outside the folder, such as manually installed game files, need separate recovery steps.
 
 **Preview in Windows PowerShell** with `/L`. Check the source and destination at the top of the output. Stop if they are reversed or an existing archive unexpectedly needs a full copy.
 

@@ -41,6 +41,8 @@ Use the [development workflow and runbook](development.md) for each stage. These
 
 ### Portable Mod Instances / Game Mod Library
 
+**Fallout iteration 2 / SMB update (2026-12-22).** The owner reports successful TMR desktop gameplay after upgrading GOESE to 23.9. The incremental update covered four playable installations plus Wabbajack. It copied 7,018 files with no failures or mismatches. The follow-up comparison listed 27,271 files and three in the Copied column, plus 22 extra files and one extra directory. See [transfer results](../docs/portable-mod-instances.md#second-archive-update-december-22-2026). Inspect the three reported files and server-only entries; confirm metadata agreement and complete second-PC recovery testing before marking the expanded archive verified.
+
 **SMB archive verified (2026-12-16).** The owner renamed VNV to Viva New Vegas on both systems, confirmed the archived Explorer++ paths and tested [incremental Robocopy updates](../docs/portable-mod-instances.md#update-the-smb-archive-with-robocopy). The final metadata comparison covered 20,365 files with no pending transfers, mismatches, failures or extras.
 
 **Minecraft added (2026-12-16).** The owner reports stable Vanilla Plus survival play on the Windows desktop. The [Prism setup and restore test](../docs/portable-mod-instances.md#minecraft-java-with-prism-launcher) cover the local instance layout and private SMB archive.
