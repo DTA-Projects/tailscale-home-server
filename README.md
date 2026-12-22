@@ -112,6 +112,7 @@ Other platforms have not been independently tested.
 ## Maintenance and recovery
 
 - [Quick reference](maintenance/quick-reference.md)
+- [Maintenance commands and portable mod backups](maintenance/command-reference.md)
 - [Routine maintenance](maintenance/routine-maintenance.md)
 - [Troubleshooting](maintenance/troubleshooting.md)
 - [Hardware migration](maintenance/hardware-migration.md)

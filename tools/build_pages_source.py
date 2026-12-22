@@ -18,6 +18,7 @@ PAGES = [
     "docs/portable-mod-instances.md",
     "clients/windows.md", "clients/android.md",
     "maintenance/quick-reference.md", "maintenance/routine-maintenance.md",
+    "maintenance/command-reference.md",
     "maintenance/troubleshooting.md", "maintenance/hardware-migration.md",
     "maintenance/disaster-recovery.md", "maintenance/roadmap.md",
     "maintenance/in-progress.md",

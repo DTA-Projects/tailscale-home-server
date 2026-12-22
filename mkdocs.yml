@@ -79,6 +79,7 @@ nav:
       - Android: clients/android.md
   - Maintenance:
       - Quick reference: maintenance/quick-reference.md
+      - Command reference: maintenance/command-reference.md
       - Routine maintenance: maintenance/routine-maintenance.md
       - Troubleshooting: maintenance/troubleshooting.md
       - Hardware migration: maintenance/hardware-migration.md

@@ -2,6 +2,8 @@
 
 [Home](../README.md)
 
+See the [maintenance command reference](command-reference.md) for diagnostics and the [portable mod update command](command-reference.md#portable-mod-installations).
+
 This page is for day-to-day use after installation. Replace uppercase placeholders with your own values; never publish your real addresses or credentials. Run commands only on the device specified.
 
 ## Find your server address

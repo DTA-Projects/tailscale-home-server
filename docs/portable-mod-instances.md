@@ -59,6 +59,18 @@ Modding/
 
 ## Update the SMB archive with Robocopy
 
+### Quick update for portable installations
+
+Close games and launchers. In Windows PowerShell, replace `ServerIP` with your server's Tailscale address or hostname and adjust the paths. Check that local profiles and saves should overwrite any differing copies on the server. [Preview with /L and check the results](../maintenance/command-reference.md#portable-mod-installations) before copying.
+
+```powershell
+robocopy "Z:\Modding" "\\ServerIP\Storage\Modding" /E /Z /XJ /R:2 /W:5 /XF *.log
+```
+
+This updates the entire local mod library on the share, skips unchanged files and leaves server-only entries in place. Files outside the source folder need separate recovery steps. Use the four-thread procedure below as an alternative. Run only one copy at a time.
+
+### Previous archive test
+
 **Verified on December 16, 2026.** The desktop owner updated all three folders over SMB. The first incremental transfer copied 184 files (126.25 MB) and skipped 20,181. A later update copied one 14.5 KB file. The owner also checked the corrected Explorer++ paths in the server copy of `ModOrganizer.ini`.
 
 After the owner removed six obsolete USVFS logs from the archive, the final read-only comparison included logs and took 72 seconds.
