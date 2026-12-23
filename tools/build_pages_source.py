@@ -21,6 +21,7 @@ PAGES = [
     "maintenance/command-reference.md",
     "maintenance/troubleshooting.md", "maintenance/hardware-migration.md",
     "maintenance/disaster-recovery.md", "maintenance/roadmap.md",
+    "maintenance/remediation.md",
     "maintenance/in-progress.md", "maintenance/development.md",
     "configs/README.md",
 ]
