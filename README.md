@@ -109,7 +109,7 @@ Syncthing versions and Samba recycled files reside on the same physical disk as 
 
 ## Project status
 
-The original machine passed the core service and disk checks. A full reinstall from a blank disk, independent backups and some isolation and power tests remain open. This project is independent of Tailscale.
+On December 22, 2026, the original server had no failed units and passed the disk health checks. Its battery reported 0% while connected to AC. Treat it as unprotected during outages. The [remediation plan](maintenance/remediation.md) starts with independent recovery and power protection. Keep access owner-only until isolation tests pass. This project is independent of Tailscale.
 
 See the [roadmap](maintenance/roadmap.md) for verified, configured and planned work, and the [documentation standards](CONTRIBUTING.md) for privacy and reproducibility requirements.
 

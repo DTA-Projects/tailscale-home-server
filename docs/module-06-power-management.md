@@ -25,6 +25,8 @@ Verify with `systemctl is-enabled sleep.target suspend.target hibernate.target h
 
 ## Optional AC-loss shutdown
 
+> **Check the battery first.** On December 22, 2026, the reference laptop reported AC online, 0% charge, critical capacity and no charging. Treat available runtime as zero. Leave AC connected. The timer cannot protect a machine that switches off before the script runs. Only use this example with enough verified battery runtime for detection, the grace period and shutdown.
+
 The reference implementation checks AC power about every five seconds and requests a graceful shutdown after 60 seconds without AC. It cancels the countdown if power returns before shutdown. This is not a substitute for a tested battery or UPS.
 
 First identify your adapter locally:
@@ -116,7 +118,7 @@ systemctl list-timers --all | grep power-loss
 sudo journalctl -u power-loss-check.service -n 10 --no-pager
 ```
 
-Timer activity and script configuration were verified on the reference server. Physical outage shutdown, cancellation and automatic power restoration were not tested. Test only with local access, no active transfers or disk tests, and an independent copy of important data. Firmware recovery after AC restoration varies by machine.
+The timer was enabled and active. All 1,000 sampled service messages were routine starts, completions or deactivations. If these messages crowd out useful history, review the monitoring method before reducing system-wide logging. An RTC alarm can wake a machine at a set time. That result alone cannot establish automatic startup after AC returns. Physical outage shutdown, cancellation and automatic power restoration were not tested. Test only with local access, no active transfers or disk tests, and an independent copy of important data. Firmware recovery after AC restoration varies by machine.
 
 Disable the feature with `sudo systemctl disable --now power-loss-check.timer`; stop any running check and remove the countdown file if needed before re-enabling.
 
@@ -139,3 +141,5 @@ sudo smartctl -l selftest /dev/DEVICE
 For an extended test use `sudo smartctl -t long /dev/DEVICE`, inspect progress using `sudo smartctl -c /dev/DEVICE`, and inspect the self-test log after completion. Avoid rebooting during tests. A passing result does not guarantee future reliability. Keep serial numbers and raw SMART output private.
 
 The reference short tests passed. The extended test completed without error on December 2, 2026. Overall health passed; reallocated, pending, uncorrectable and CRC error counts were zero.
+
+On December 22 the latest extended test still showed a successful result. The SMART daemon was running with a mail directive. No self-test schedule appeared in its configuration. Check the test history and confirm that an alert reaches someone who can act on it. An active daemon alone proves neither.

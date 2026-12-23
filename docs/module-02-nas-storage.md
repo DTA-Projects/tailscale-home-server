@@ -63,6 +63,8 @@ Edit /etc/samba/smb.conf using sudo nano, replacing SERVER_USERNAME in both shar
     recycle:repository = .recycle
     recycle:keeptree = yes
     recycle:versions = yes
+    recycle:touch = yes
+    recycle:touch_mtime = yes
     recycle:directory_mode = 0700
     recycle:subdir_mode = 0700
     veto files = /.recycle/
@@ -120,7 +122,11 @@ Create a disposable file in Storage, delete it, confirm it appears in Recycle Bi
 
 ## Recycle bin retention
 
-The reference server uses a daily systemd timer to permanently remove expired items from `/srv/storage/.recycle`. Restore needed files by copying them from the read-only Recycle Bin share before the 30-day retention window ends. Samba's recycle module moves deleted files into the bin. The scheduled cleanup is configured separately.
+The reference server runs cleanup daily at 04:00 local time. The two touch settings above update access and modification times when Samba recycles a file. This matters because cleanup checks modification time. A document last edited a year ago should get a new retention window when you delete it today.
+
+On December 22, 2026, the live share had both settings enabled. The cleanup service used `-xdev -type f -mmin +43200 -delete` under `/srv/storage/.recycle`. A second pass used `-xdev -mindepth 1 -type d -empty -delete`. Both passes stay on the same filesystem and the second preserves the recycle root. Files become eligible after 30 days and are removed on a subsequent run. The timer is separate from Samba. Installing the share alone does not schedule cleanup.
+
+If you followed an earlier example, check both settings locally with `sudo testparm -s` before enabling cleanup. Files already in the bin may still have old timestamps. Recover anything you need before the next run. Avoid starting the cleanup service manually to test it.
 
 On Debian, list timers and locate the installed recycle cleanup timer. Substitute its local timer and service names in the remaining commands. These checks are read-only.
 
@@ -132,6 +138,8 @@ sudo journalctl -u RECYCLE_SERVICE.service --no-pager -n 30
 ```
 
 Verify that the timer is enabled and has a next run, that its schedule is daily, and that the cleanup command targets only the recycle directory with the intended 30-day cutoff. After a scheduled run, check the service log for successful completion.
+
+For a functional test, use a disposable copy with a modification date older than 30 days. Confirm the old date on Storage before deleting the copy through SMB. Check that the recycled copy has a fresh modification time, survives the next normal cleanup and can be copied back intact. Leave the system clock and existing archived files alone.
 
 ## Example archive
 

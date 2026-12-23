@@ -47,4 +47,13 @@ For large transfers, use a disposable copy and verify the destination before del
 
 The extended SMART test completed without error on December 2, 2026. Overall SMART health passed; reallocated, pending, uncorrectable and CRC error counts were zero. This is a point-in-time result, not a reliability guarantee. Core services started after reboot with no failed units or error-level boot entries.
 
+The December 22, 2026 read-only review checked the running host. It did not repeat the client tests above.
+
+| Check | Observed on the reference host | Still to verify |
+| --- | --- | --- |
+| Power | Critical battery at 0% on AC, timer active | Runtime, shutdown and recovery with a working power source |
+| Storage | Both shares restricted to the owner, recovery read-only, both recycle timestamp options enabled | Retention of an old disposable file across cleanup |
+| Syncthing | One send/receive folder, staggered history up to 365 days, password-protected loopback GUI, discovery, relays and NAT traversal off | Current peer health and a fresh recovery test |
+| Wake service | Dedicated account, root-owned executable, listener in the Tailscale address range | Fresh wake after reboot and application update procedure |
+
 External-user isolation, physical outage shutdown and cancellation, power restoration, independent backup restoration and a complete clean-install reproduction remain outstanding. Do not grant external exit-node access until its isolation is independently tested.

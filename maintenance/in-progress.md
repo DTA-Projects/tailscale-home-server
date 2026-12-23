@@ -6,9 +6,9 @@ Use this page to track unfinished work. For features already tested on the serve
 
 ## Next build session
 
-Use the [development workflow and runbook](development.md) for each stage. These steps are planned.
+The [December 22 host audit](roadmap.md#december-22-host-baseline) is complete. Keep the earlier client results separate from this inspection. Use the [development workflow](development.md) for each change.
 
-1. **Audit the original Toshiba first.** Compare the base guide and installed modules with the running system in one read-only pass. Check access, firewall, storage, permissions, services and timers. Keep raw output private. For each difference, record the expected state, observed behavior and whether the guide or host needs attention. Make corrections separately and retest before reusing the baseline.
+1. **Start the [remediation plan](remediation.md).** Identify an independent backup destination and verify how much backup power is available. Keep AC connected. While waiting for hardware, review alert delivery and gather the compute host baseline.
 2. **Bring up the compute host.** Verify desktop SSH access and hardware, then apply the common base in batches. Confirm a new Tailscale login and reboot persistence before relying on remote access.
 3. **Test storage before media.** Add a separate Samba share on the compute host for media. Leave the Toshiba archive in place. Verify a client transfer and reconnect after reboot before adding Jellyfin. Schedule dedicated game servers and local AI separately.
 4. **Prepare for replacement.** Rehearse the verified steps on clean hardware before automating them. Keep host-specific settings separate and test a restore before retiring the original laptop.
@@ -18,24 +18,24 @@ Use the [development workflow and runbook](development.md) for each stage. These
 - [ ] Enable the [local privacy hook](../CONTRIBUTING.md#automatic-privacy-check) in the Ubuntu development clone and confirm it catches a synthetic staged example before pushing.
 
 - [ ] Test external exit-node access with a separate authorized account: internet access must work; server services, other tailnet devices and home LAN must remain inaccessible.
-- [ ] Complete the second RTC wake/power recovery experiment. Initial scheduled wake after shutdown succeeded in a user-reported test; actual AC-loss recovery is not yet established.
-- [ ] Validate power-loss shutdown, cancellation, restoration and service/client reconnection. Document only reproducible results.
+- [ ] After independent recovery and power protection are verified, complete the second RTC wake/power recovery experiment. Initial scheduled wake after shutdown succeeded in a user-reported test; actual AC-loss recovery is not yet established.
+- [ ] With those same prerequisites, validate power-loss shutdown, cancellation, restoration and service/client reconnection. Document only reproducible results.
 
 ## Secondary compute host
 
-**Decision (2026-12-20).** Keep Debian 13 on bare metal. The always-on server retains storage, network access and the proposed wake portal. The second host will run dedicated game servers, media services, on-demand local AI and a trial of remote gaming. A single OS lets these workloads share CPU, memory and GPU capacity without assigning the discrete GPU to a single VM.
+**Decision (2026-12-20).** Keep Debian 13 on bare metal. The always-on server retains storage, network access and the proposed wake portal. The second host will run dedicated game servers, media services, on-demand local AI. A single OS lets these workloads share CPU, memory and GPU capacity without assigning the discrete GPU to a single VM.
 
-**Reported setup.** Debian 13.7 is installed and the SSH service is active. The first desktop login is pending. No streaming session, guest access or hosted workload has been verified on this machine.
+**Reported setup.** Debian 13.7 is installed and the SSH service is active. The first desktop login is pending. No guest access or hosted workload has been verified on this machine.
 
 **Storage plan (2026-12-22).** The original host keeps its existing shares. The compute host will also provide media storage. Confirm its disk layout and available capacity before choosing the share path.
 
 ### Implementation and tests
 
 - [ ] Connect from the desktop over the LAN. Verify the SSH host key against the local console and confirm the installed release and hardware. Test Tailscale access and firewall rules before restricting the original login path.
-- [ ] Establish idle resource usage and verify the graphics drivers and hardware video encoding. Evaluate Intel Quick Sync for Jellyfin and NVIDIA encoding for Sunshine.
-- [ ] Test one unprivileged gaming session with Steam, Proton and Sunshine. Connect from Moonlight over Tailscale. Check controls, audio and reconnection. Keep administration and private storage outside the gaming account's access.
-- [ ] Launch unmodified New Vegas first. Test **copies** of the [portable MO2 instances](../docs/portable-mod-instances.md) in order: Viva New Vegas Standard, Extended, then The Best of Times (TTW). Preserve the original installations and SMB archive. Check DLC availability, paths, xNVSE, patches, load order and save isolation. Start a fresh save per profile and reload after restarting the session. Record failures before deciding whether to rebuild.
-- [ ] Compare dedicated server performance alone and during streaming. Monitor server tick times, stream latency, GPU memory and dropped frames. Start with local AI stopped during streaming. Include active streams and AI jobs in idle shutdown checks before enabling automatic power management.
+- [ ] Establish idle resource usage and evaluate hardware encoding for Jellyfin. Confirm dedicated server performance with local AI stopped.
+- [ ] Include active playback, connected players and maintenance jobs in shutdown checks.
+
+**Scope update (2026-12-22).** Remote game streaming was dropped from the compute build. The separate desktop streaming guide and portable archive recovery tests still apply.
 
 ## Next development
 
