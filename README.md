@@ -6,7 +6,15 @@ I built this server on a spare laptop so I could reach my files and wake my desk
 
 ## Start here
 
-If you're starting from scratch, begin with [hardware preparation](docs/01-hardware.md). You'll need wired Ethernet, a keyboard and display for local access, a USB drive and a Tailscale account. The Rufus walkthrough uses a Windows PC.
+If you're starting from scratch, begin with [hardware preparation](docs/01-hardware.md). The guide uses a dedicated 64-bit Intel/AMD Debian 13 server. The original machine is an example, not a hardware requirement.
+
+**Before you start:**
+- Wired Ethernet, internet access and a Tailscale account you manage.
+- Local console access (keyboard and display) for installation and network recovery.
+- A spare USB drive and a Windows PC for the documented Rufus workflow.
+- An independent copy of any existing data you need to keep.
+
+The full clean-install path has not yet been reproduced on a blank disk. Other hardware, client platforms and networking arrangements may require different instructions. Keep the reference observations separate from your own verification.
 
 **Back up the USB drive and the server disk before you start.** Writing the installer erases the USB drive. The guided installation can erase the server disk.
 
@@ -109,7 +117,7 @@ Syncthing versions and Samba recycled files reside on the same physical disk as 
 
 ## Project status
 
-On December 22, 2026, the original server had no failed units and passed the disk health checks. Its battery reported 0% while connected to AC. Treat it as unprotected during outages. The [remediation plan](maintenance/remediation.md) starts with independent recovery and power protection. Keep access owner-only until isolation tests pass. This project is independent of Tailscale.
+The [roadmap and verification history](maintenance/roadmap.md) records the December 22, 2026 reference-host observations and earlier client tests. The current priorities are independent recovery, power protection and isolation testing; see the [remediation plan](maintenance/remediation.md). Keep access owner-only until isolation tests pass. This project is independent of Tailscale.
 
 See the [roadmap](maintenance/roadmap.md) for verified, configured and planned work, and the [documentation standards](CONTRIBUTING.md) for privacy and reproducibility requirements.
 

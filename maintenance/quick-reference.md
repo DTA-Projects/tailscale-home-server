@@ -2,7 +2,7 @@
 
 [Home](../README.md)
 
-See the [maintenance command reference](command-reference.md) for diagnostics and the [portable mod update command](command-reference.md#portable-mod-installations).
+Use this page for everyday connections and short checks. For detailed diagnostics, command effects and the canonical [portable mod update procedure](command-reference.md#portable-mod-installations), use the [maintenance command reference](command-reference.md). For evidence and unfinished work, consult the [roadmap](roadmap.md) and [in-progress notes](in-progress.md) instead.
 
 This page is for day-to-day use after installation. Replace uppercase placeholders with your own values; never publish your real addresses or credentials. Run commands only on the device specified.
 

@@ -4,6 +4,8 @@ description: Keep Minecraft Java and Fallout mod instances on local storage, arc
 
 # Portable mod instances
 
+[Home](../README.md) · [Module catalog](09-module-catalog.md) · [Restore guide](portable-mod-restoration.md)
+
 **Moving to a new PC?** Follow [Restore portable mod instances](portable-mod-restoration.md) for Minecraft Java or Fallout, from launcher setup through the first save and reload.
 
 **Fallout 4 · The Midnight Ride (TMR).** Added alongside Viva New Vegas. Both use the Wabbajack layout with `ModOrganizer.exe` at the top of the list folder. [TMR](https://themidnightride.moddinglinked.com/wabbajack.html) launches Fallout 4 through **F4SE**. [VNV](https://vivanewvegas.moddinglinked.com/wabbajack.html) launches **New Vegas**. The owner completed TMR desktop gameplay testing after updating Garden of Eden Papyrus Script Extender from 23.7 to 23.9 to resolve a startup-time fatal error. The folders below use example names for TMR.

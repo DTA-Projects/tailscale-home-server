@@ -7,7 +7,7 @@ Start with the smallest read-only check. Avoid reinstalling services or deleting
 | Symptom | First checks |
 | --- | --- |
 | Server unreachable | Power, Ethernet, Tailscale status, local console |
-| DNS fails | Resolver ownership, resolv.conf, DHCP hooks, Tailscale accept-dns |
+| DNS fails | Check resolver ownership using [Networking](../docs/04-networking.md). If you enabled the [optional Quad9 configuration](../docs/05-tailscale.md#optional-quad9-dns-on-the-server), review its rollback steps. |
 | SSH denied | Owner policy, Linux username, check-mode authentication |
 | Syncthing listener red | Listen address belongs to local device, not server |
 | Syncthing encryption mismatch | Folder types, untrusted flags, sharing passwords; preserve data |

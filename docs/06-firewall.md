@@ -1,6 +1,6 @@
 # 06 — Host firewall (nftables)
 
-[Home](../README.md) · [Previous](05-tailscale.md)
+[Home](../README.md) · [Previous: Tailscale](05-tailscale.md) · [Next: Remote administration](07-remote-access.md)
 
 ## Safety first
 
@@ -92,3 +92,5 @@ For changes to an existing custom firewall, save the previous custom configurati
 ## Verification status
 
 The base example omits the optional exit-node forwarding rule. The full reference configuration included that rule; its persistent and active custom rules matched, syntax validation passed, and nftables was active after reboot. SMB access via Tailscale succeeded and direct physical LAN IPv4 SMB access failed. External-user isolation and broader LAN/IPv6 isolation remain unverified.
+
+Continue to [Remote administration and SFTP](07-remote-access.md) only after verifying a new authorized Tailscale SSH session and functioning DNS.

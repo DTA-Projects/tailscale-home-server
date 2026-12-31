@@ -1,6 +1,6 @@
 # 02 — Install Debian
 
-[Home](../README.md) · [Previous: Hardware](01-hardware.md)
+[Home](../README.md) · [Previous: Hardware](01-hardware.md) · [Next: System configuration](03-system-optimization.md)
 
 These steps reconstruct the Debian setup from the running server. Some original installer choices weren't recorded, and the full procedure still needs a test on a blank disk.
 
