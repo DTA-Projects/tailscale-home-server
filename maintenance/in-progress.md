@@ -1,6 +1,6 @@
 # In progress / ideas
 
-Last updated December 22, 2026.
+Host observations last updated December 22, 2026.
 
 Use this page to track unfinished work. For features already tested on the server, check the [roadmap](roadmap.md).
 
@@ -8,7 +8,7 @@ Use this page to track unfinished work. For features already tested on the serve
 
 The [December 22 host audit](roadmap.md#december-22-host-baseline) is complete. Keep the earlier client results separate from this inspection. Use the [development workflow](development.md) for each change.
 
-1. **Start the [remediation plan](remediation.md).** Identify an independent backup destination and verify how much backup power is available. Keep AC connected. While waiting for hardware, review alert delivery and gather the compute host baseline.
+1. **Start the [remediation plan](remediation.md).** Test existing independent copies, identify gaps and establish the available shutdown window. Keep AC connected. While waiting for hardware, review alert delivery and gather the compute host baseline.
 2. **Bring up the compute host.** Verify desktop SSH access and hardware, then apply the common base in batches. Confirm a new Tailscale login and reboot persistence before relying on remote access.
 3. **Test storage before media.** Add a separate Samba share on the compute host for media. Leave the Toshiba archive in place. Verify a client transfer and reconnect after reboot before adding Jellyfin. Schedule dedicated game servers and local AI separately.
 4. **Prepare for replacement.** Rehearse the verified steps on clean hardware before automating them. Keep host-specific settings separate and test a restore before retiring the original laptop.
