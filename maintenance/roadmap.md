@@ -29,7 +29,7 @@ The December 22, 2026 audit checked the running Toshiba without changing it. Ear
 | Service startup after reboot | Verified | Core services active; complete client reconnection checklist pending |
 | Extended disk self-test | Verified | Completed without error; overall SMART passed and key sector/CRC counts zero |
 | External Tailscale user isolation | Planned | Do not share access until independently tested |
-| Independent versioned backups | Planned | Separate backup destination required |
+| Independent versioned backups | Planned | Verify coverage and restoration of existing copies before choosing storage |
 | Hardware migration guide | Written | Proposed runbook; actual migration not tested |
 | Additional client platforms | Planned | Do not label untested platforms verified |
 | Full clean-install reproduction | Planned | Audit and test installation chapters |
@@ -40,7 +40,7 @@ The [privacy check](../CONTRIBUTING.md#automatic-privacy-check) scans staged fil
 
 ## Next milestones
 
-- Implement independent backups when a separate destination is available, then test restoration.
+- Test an independent restore now where copies exist. Automate uncovered backups and monitor their freshness.
 - Independently verify external-user isolation before enabling sharing.
 - Confirm independent recovery and sufficient backup runtime before a controlled power test.
 - Reproduce the installation on fresh hardware and test the migration runbook.

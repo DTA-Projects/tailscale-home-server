@@ -2,7 +2,7 @@
 
 Proposed after the December 22, 2026 [host audit](roadmap.md#december-22-host-baseline). No remediation has been applied. Use the [change runbook](development.md) for each task. Keep logs, credentials and recovery copies private.
 
-**First session.** Identify a separate backup destination, confirm available space and choose a disposable test directory. Record the UPS model, supported communication method and expected load locally. Leave AC connected. If hardware is unavailable, work on alert delivery and the compute host preflight while retaining existing copies.
+**First session.** Check existing copies first. For each data set, record where the newest copy lives, whether it survives server loss and how much recent work could be lost. Restore a sample outside the sync tree. Choose additional storage only for uncovered needs. If a UPS is available, record its model, communication method and expected load privately. Leave AC connected. If hardware is unavailable, work on alert delivery and the compute host preflight while retaining existing copies.
 
 ## 1. Prove independent recovery
 
@@ -19,6 +19,7 @@ The archive, recycle bin, synchronized files and version history all depend on o
 
 The battery reported critical capacity while AC was present. Assume no runtime. The existing timer checks every five seconds and waits 60 seconds before requesting shutdown. It cannot bridge an immediate power loss.
 
+- [ ] Decide whether manual restart is acceptable. If it is, prioritize a clean shutdown and [post-outage checks](disaster-recovery.md#unexpected-power-loss) over automatic wake. Document how to reach the console if the exit node is down.
 - [ ] Confirm UPS support and measure combined load. Include network equipment required for shutdown coordination. Check available runtime against detection time, grace period, the slowest shutdown and a safety margin.
 - [ ] Prefer Network UPS Tools for a compatible shared UPS. Start with status reporting and a notification test. If using a working laptop battery instead, verify power events and a fallback check. Choose one shutdown controller per host.
 - [ ] After step 1, arrange local access, pause transfers and avoid disk tests. Test cancellation first, then controlled shutdown and startup. Verify the owner can reconnect to both servers. Record any manual startup step. A scheduled RTC wake does not establish AC recovery.

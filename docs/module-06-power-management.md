@@ -27,9 +27,19 @@ Verify with `systemctl is-enabled sleep.target suspend.target hibernate.target h
 
 > **Check the battery first.** On December 22, 2026, the reference laptop reported AC online, 0% charge, critical capacity and no charging. Treat available runtime as zero. Leave AC connected. The timer cannot protect a machine that switches off before the script runs. Only use this example with enough verified battery runtime for detection, the grace period and shutdown.
 
-The reference implementation checks AC power about every five seconds and requests a graceful shutdown after 60 seconds without AC. It cancels the countdown if power returns before shutdown. This is not a substitute for a tested battery or UPS.
+The reference implementation checks AC power about every five seconds and requests a graceful shutdown after 60 seconds without AC. It cancels the countdown if a poll detects AC restoration during the wait. Once a shutdown is requested, let it finish. The example silently skips unreadable AC status. Verify telemetry independently and treat missing or invalid readings as a monitoring failure. This is not a substitute for a tested battery or UPS.
 
-First identify your adapter locally:
+### Size the shutdown window
+
+If downtime is acceptable, start with a short delay that fits the measured runtime. Allow for detection, the delay, another polling interval, scheduling delays, the slowest shutdown under load and a safety margin. A five-second timer does not guarantee a five-second response. If the margin is unknown, keep protection marked unverified.
+
+Use one shutdown controller. If a UPS powers the laptop adapter, the adapter may report AC online throughout a utility outage. Use the UPS signal to trigger shutdown in that setup. Keep any required network equipment powered if relying on a remote controller. Manual startup is a separate decision.
+
+Before a controlled test, verify an independent restore, arrange local access and pause transfers. Record a disposable file's checksum on a separate client. Exercise notification and cancellation with supported test facilities first. With verified backup power, time a supervised graceful shutdown and compare the file after restart. Never cut power to the running host to test durability. See [unexpected power loss](../maintenance/disaster-recovery.md#unexpected-power-loss).
+
+### Identify the adapter
+
+First identify your adapter locally.
 
 ```bash
 for p in /sys/class/power_supply/*; do

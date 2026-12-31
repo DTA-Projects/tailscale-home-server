@@ -2,7 +2,15 @@
 
 [Home](../README.md) · [Migration](hardware-migration.md)
 
-If the server disk fails, the files you can recover depend on what you saved elsewhere. This server still has no independent automated backup. Start by identifying which copies survived.
+If the server disk fails, the files you can recover depend on what you saved elsewhere. The reference audit did not establish automated backup coverage. Start by identifying which copies survived.
+
+## Unexpected power loss
+
+1. Wait for stable power. Keep clients disconnected and pause synchronization where possible before reconnecting. Preserve independent copies and any newer client versions.
+2. From the Debian console, check `systemctl --failed` and `sudo journalctl -k -b -p warning --no-pager`. Run `findmnt -T /srv/storage` and `findmnt -T /srv/drive` for installed modules. Compare the backing devices and mount options with the expected layout. A missing mount may resolve to the parent filesystem.
+3. If a volume is missing, unexpectedly read-only or reporting I/O errors, keep writers offline. Follow the disk recovery section below. Avoid repairs on a mounted filesystem.
+4. [Default ext4 journaling](https://docs.kernel.org/filesystems/ext4/journal.html) protects filesystem metadata. A clean boot cannot prove the last transfer completed. Compare recent files with a known-good source using checksums. Preserve both versions when they differ. Restore or recopy into a separate location before replacing anything.
+5. Verify application state with service-specific checks. Resume one service and client at a time. Confirm a disposable transfer and inspect pending sync changes before reopening general access.
 
 ## Accidental deletion or overwrite
 

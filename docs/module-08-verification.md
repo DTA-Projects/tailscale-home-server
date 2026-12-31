@@ -38,7 +38,9 @@ Optional services need only be active if installed. Run `sudo testparm -s` only 
 | SMB LAN isolation | TCP 445 via physical LAN IPv4 fails; Tailscale succeeds |
 | Recycle | Deleted disposable file appears; copy back succeeds; deletion in recovery share denied |
 | Cellular access | Android accesses NAS with Wi-Fi off and Tailscale on |
-| Reboot | Core services restart; repeat client checks |
+| Reboot | Verify mounts before clients reconnect. Check services and compare a saved file against its pre-reboot checksum. |
+| Independent recovery | Restore outside shared folders with the server unavailable. Compare contents and required permissions. |
+| Backup power | Record detection and shutdown time against measured runtime. Track manual or automatic startup separately. |
 | SMART | Completed test log and health indicators reviewed |
 
 For large transfers, use a disposable copy and verify the destination before deleting anything. The reference achieved about 6–7 MB/s with a single-core processor and 100 Mbps Ethernet.
