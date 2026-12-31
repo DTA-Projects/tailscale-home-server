@@ -2,9 +2,9 @@
 
 [Home](../README.md)
 
-**Planned.** The server still needs an independent backup and a successful test restore. Keep a separate copy of important files while this work is pending.
+**Planned.** The automated server backup workflow and an independent restore remain unverified. Check existing backups before adding another system.
 
-Syncthing history and Samba recycling live on the same disk as the originals. They cannot protect against disk failure, theft or destructive administrative changes. Until an independent backup exists, retain the original copy of important files elsewhere.
+Syncthing history and Samba recycling live on the same disk as the originals. They cannot protect against disk failure, theft or destructive administrative changes. Keep an independent copy of important files. For each data set, record the newest recoverable version and the maximum acceptable loss of changes. A separate copy of an original may omit later edits, version history and service state.
 
 ## Planned design
 
@@ -14,11 +14,11 @@ Keep repository credentials and recovery instructions in a private password mana
 
 ## Acceptance criteria
 
-- Backup runs automatically and records success or failure.
+- Alert on failed, incomplete and missed jobs. Compare the age of the newest complete recovery point with the agreed limit. A [Restic backup exit code of 3](https://restic.readthedocs.io/en/stable/040_backup.html) means the snapshot is incomplete.
 - Retention policy is intentional and documented.
-- Repository integrity checks run periodically.
+- Schedule [repository checks](https://restic.readthedocs.io/en/stable/045_working_with_repos.html). Plain `restic check` skips reading all pack contents. Schedule `restic check --read-data` when feasible or rotate numbered subsets with `--read-data-subset=n/t` and record coverage.
 - A disposable file and a representative directory can be restored to a separate location and compared.
 - Recovery works with the original server unavailable.
 - At least one backup copy is protected from ordinary client deletion.
 
-Implementation is deferred until suitable backup storage is available. See [disaster recovery](../maintenance/disaster-recovery.md).
+Test existing copies now. Add storage if coverage, independence or capacity falls short. See [disaster recovery](../maintenance/disaster-recovery.md).
