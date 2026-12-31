@@ -4,6 +4,10 @@ description: Restore Minecraft Java worlds and Prism instances or Fallout mod li
 
 # Restore portable mod instances on a new PC
 
+[Home](../README.md) · [Module catalog](09-module-catalog.md) · [Archive guide](portable-mod-instances.md)
+
+This is a documented recovery procedure; second-PC restoration has not yet been independently verified. Keep the original copies until you complete the checks below.
+
 Choose one route. For [Minecraft Java](#minecraft-java-with-prism-launcher), start with Prism Launcher and skip Steam. For [Fallout](#fallout-with-mod-organizer-2), start with a local Steam library. In both cases, copy from the server to a fresh local folder. Leave the original archive untouched until you have saved, quit and reloaded successfully.
 
 ## Minecraft Java with Prism Launcher

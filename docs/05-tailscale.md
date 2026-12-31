@@ -4,7 +4,7 @@ description: "Connect a Debian home server to your private Tailscale network and
 
 # 05 — Tailscale private networking
 
-[Home](../README.md) · [Previous](04-networking.md)
+[Home](../README.md) · [Previous: Networking](04-networking.md) · [Next: Firewall](06-firewall.md)
 
 ## Purpose
 
@@ -61,6 +61,49 @@ From an authorized client open a new terminal and run ssh SERVER_USERNAME@SERVER
 
 ## Verification and rollback
 
-Check tailscale status, tailscale ip and service activity. Test direct owner access. Exit-node checks apply only if that module is installed. The reference server uses its own Quad9 resolver (see networking chapter); clients can retain MagicDNS. Restore the previous policy through the console if a change breaks access. Use the local console to recover service or SSH settings; do not disconnect your only working management session.
+Check tailscale status, tailscale ip and service activity. Test direct owner access. Exit-node checks apply only if that module is installed. The reference server uses its own Quad9 resolver (see the optional section below); clients can retain MagicDNS. Restore the previous policy through the console if a change breaks access. Use the local console to recover service or SSH settings; do not disconnect your only working management session.
+
+## Optional Quad9 DNS on the server
+
+Skip this section if your existing DNS works. The reference had conflicting DNS management between DHCP and Tailscale. The following approach is specific to ifupdown with dhcpcd and a regular resolv.conf file. If your file is a symlink or another resolver manages it, stop and use that resolver's configuration instead.
+
+Only after installing and connecting Tailscale and verifying owner SSH above, use a local console for this optional change. Back up /etc/dhcpcd.conf and /etc/resolv.conf. Set the server to reject tailnet DNS configuration:
+
+```bash
+sudo tailscale set --accept-dns=false
+```
+
+Edit /etc/dhcpcd.conf using sudo nano and add this line once:
+
+```text
+nohook resolv.conf
+```
+
+Replace the regular /etc/resolv.conf with:
+
+```text
+# Quad9 malware-blocking DNS
+nameserver 9.9.9.9
+nameserver 149.112.112.112
+nameserver 2620:fe::fe
+```
+
+These are public resolver addresses, not personal network addresses. This configuration uses conventional DNS, not encrypted DNS. Disabling accept-dns on the server may prevent it resolving tailnet MagicDNS names; use its peers' Tailscale addresses where necessary. Other clients can keep MagicDNS enabled.
+
+```bash
+sudo apt install bind9-dnsutils
+dig TXT proto.on.quad9.net +short
+getent hosts debian.org
+```
+
+The reference Quad9 check returned "do53-udp" after reboot. Confirm name resolution and Tailscale health. If DNS breaks, restore the backed-up files and prior accept-dns setting using the local console; let the original resolver manager resume control.
+
+## Checkpoint
+
+- [ ] Tailscale is connected and a new authorized non-root SSH session works.
+- [ ] Direct root login is denied; local recovery access remains available.
+- [ ] Package and DNS resolution works, including after any optional resolver changes.
+
+Continue to the [firewall chapter](06-firewall.md). Do not disable conventional SSH before verifying an alternative management path.
 
 Official reference: https://tailscale.com/kb/

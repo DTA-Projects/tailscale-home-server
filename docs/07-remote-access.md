@@ -1,6 +1,6 @@
 # 07 — Remote administration and SFTP
 
-[Home](../README.md) · [Tailscale setup](05-tailscale.md)
+[Home](../README.md) · [Previous: Firewall](06-firewall.md) · [Next: Base finish](08-base-finish.md)
 
 ## SSH
 

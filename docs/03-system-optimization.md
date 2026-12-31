@@ -1,6 +1,6 @@
 # 03 — System configuration and automatic updates
 
-[Home](../README.md) · [Previous](02-debian-installation.md)
+[Home](../README.md) · [Previous: Debian installation](02-debian-installation.md) · [Next: Networking](04-networking.md)
 
 Run commands on the Debian server as your regular sudo-enabled user. Keep local console access available.
 
@@ -86,3 +86,5 @@ sudo journalctl -b -p err --no-pager
 ```
 
 See [quick reference](../maintenance/quick-reference.md). Laptop sleep and outage handling are covered in the power-management chapter. Do not remove installed packages merely because they appear unnecessary without reviewing dependencies.
+
+Continue to [Networking and DNS](04-networking.md) once your system configuration and automatic updates are checked.
